@@ -15,11 +15,6 @@ const CHAR_CONFIG = {
   /* Danh sách nhạc nền Radio FM (Hỗ trợ .mp3 / .m4a / .ogg) */
   bgmPlaylist: [
     {
-      title: "Đường Hà Phi Đêm Mưa",
-      artist: "Tô Giới Pháp · FM 1932",
-      url: "assets/audio1.mp3" // VD: "./assets/bgm-1932.mp3"
-    },
-    {
       title: "金桂酿秋",
       artist: "金金金金金",
       url: "assets/bgm-Thu-Dong.mp3"
