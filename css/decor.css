@@ -1,0 +1,656 @@
+/* ==========================================================================
+   HỘ THÀNH SƯƠNG THU (1932) — LỚP DECOR, ANIMATION & ĐỒ CHƠI TƯƠNG TÁC
+   Giữ nguyên bảng màu: #D4E5EF · #BCD4E7 · #8BA3B1 · #547689
+   ========================================================================== */
+
+/* ---------- 1. CANVAS MƯA BỤI & HOA PHONG LAN TRẮNG ---------- */
+#ambientRainCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+
+#ambientRainCanvas.is-off {
+  opacity: 0;
+}
+
+/* ---------- 2. HIỆU ỨNG ĐÈN ĐƯỜNG HÀ PHI 17:00 ---------- */
+.lamp-glow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(235, 198, 130, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(226, 179, 108, 0.2) 0%, transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(208, 162, 92, 0.16) 0%, transparent 46%);
+  transition: opacity 0.7s ease;
+}
+
+body.lamp-1700 .lamp-glow-layer {
+  opacity: 1;
+}
+
+[data-theme="dark"] body.lamp-1700 .lamp-glow-layer,
+body.lamp-1700[data-theme="dark"] .lamp-glow-layer {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(240, 194, 114, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(232, 180, 96, 0.15) 0%, transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(212, 152, 72, 0.14) 0%, transparent 44%);
+}
+
+/* Viền mảnh cổ điển quanh cửa sổ kiểu tạp chí 1932 */
+.vintage-frame-corner {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 320;
+  opacity: 0.42;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+}
+
+.vintage-frame-corner.tl {
+  top: max(10px, env(safe-area-inset-top));
+  left: 10px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+  border-radius: 6px 0 0 0;
+}
+
+.vintage-frame-corner.tr {
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+  border-radius: 0 6px 0 0;
+}
+
+.vintage-frame-corner.bl {
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 10px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+  border-radius: 0 0 0 6px;
+}
+
+.vintage-frame-corner.br {
+  bottom: max(10px, env(safe-area-inset-bottom));
+  right: 10px;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+  border-radius: 0 0 6px 0;
+}
+
+/* ---------- 3. THANH TIẾN TRÌNH ĐỌC & SHIMMER VIỀN ---------- */
+.read-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 700;
+  pointer-events: none;
+  background: transparent;
+}
+
+.read-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pal-moon), var(--pal-dawn), var(--accent));
+  box-shadow: 0 0 10px rgba(84, 118, 137, 0.45);
+  transition: width 0.08s linear;
+}
+
+/* Ánh lướt thủy tinh trên card khi di chuột */
+.cast-card,
+.wardrobe-card,
+.loc-card,
+.pillar-card,
+.tip-box,
+.polaroid-frame {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
+}
+
+.cast-card::after,
+.wardrobe-card::after,
+.loc-card::after,
+.polaroid-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    125deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+  z-index: 2;
+}
+
+[data-theme="dark"] .cast-card::after,
+[data-theme="dark"] .wardrobe-card::after,
+[data-theme="dark"] .loc-card::after,
+[data-theme="dark"] .polaroid-frame::after {
+  background: linear-gradient(
+    125deg,
+    transparent 22%,
+    rgba(188, 212, 231, 0.16) 50%,
+    transparent 78%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cast-card:hover::after,
+  .wardrobe-card:hover::after,
+  .loc-card:hover::after,
+  .polaroid-frame:hover::after {
+    transform: translateX(120%);
+  }
+
+  .cast-card:hover,
+  .wardrobe-card:hover,
+  .loc-card:hover,
+  .pillar-card:hover,
+  .tip-box:hover {
+    border-color: var(--accent);
+    box-shadow: 0 18px 40px rgba(34, 56, 70, 0.18);
+  }
+}
+
+/* Staggered glide-in cho thẻ khi chuyển Tab / lọc */
+.stagger-enter {
+  opacity: 0;
+  transform: translateY(16px) scale(0.985);
+  animation: staggerGlide 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes staggerGlide {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Chuyển động thở nhẹ của chân dung Gate */
+.gate-portrait-frame {
+  animation: floatPortrait 5.6s ease-in-out infinite;
+  box-shadow: 0 16px 38px rgba(84, 118, 137, 0.22);
+}
+
+@keyframes floatPortrait {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Dấu triện Hanzi xoay nhẹ khi hover */
+.brand-hanzi,
+.hanzi-seal {
+  display: inline-block;
+  transition: transform 0.35s ease;
+}
+
+.brand-hanzi:hover,
+.hanzi-seal:hover {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+/* ---------- 4. SÓNG CHẠM & HẠT ÁNH TRĂNG (CLICK BURST) ---------- */
+.click-ripple {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+  z-index: 980;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0.72;
+  animation: moonRipple 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes moonRipple {
+  to {
+    transform: translate(-50%, -50%) scale(4.2);
+    opacity: 0;
+  }
+}
+
+.click-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pal-moon);
+  box-shadow: 0 0 8px var(--accent);
+  pointer-events: none;
+  z-index: 981;
+  transform: translate(-50%, -50%);
+  animation: sparkDrift 0.72s ease-out forwards;
+}
+
+@keyframes sparkDrift {
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- 5. CON DẤU ĐÓNG ĐỎ (STAMP FLASH) ---------- */
+.seal-stamp-flash {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 995;
+  pointer-events: none;
+  width: 142px;
+  height: 142px;
+  border-radius: 16px;
+  border: 4px solid rgba(156, 52, 48, 0.92);
+  background: rgba(250, 244, 240, 0.92);
+  color: rgba(156, 52, 48, 0.95);
+  box-shadow:
+    inset 0 0 0 3px rgba(156, 52, 48, 0.45),
+    0 16px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hanzi);
+  transform: translate(-50%, -50%) rotate(-12deg) scale(2.1);
+  opacity: 0;
+}
+
+[data-theme="dark"] .seal-stamp-flash {
+  background: rgba(24, 34, 42, 0.94);
+  color: #e47f79;
+  border-color: #d46d66;
+}
+
+.seal-stamp-flash strong {
+  font-size: 1.7rem;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+}
+
+.seal-stamp-flash small {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.seal-stamp-flash.is-stamping {
+  animation: stampSlam 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stampSlam {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-18deg) scale(2.1); }
+  18% { opacity: 1; transform: translate(-50%, -50%) rotate(-10deg) scale(0.95); }
+  28% { transform: translate(-50%, -50%) rotate(-11deg) scale(1.02); }
+  75% { opacity: 1; transform: translate(-50%, -50%) rotate(-11deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -54%) rotate(-8deg) scale(0.92); }
+}
+
+/* ---------- 6. BÀN TRÀ SỐ 42 (FLOATING INTERACTIVE DOCK) ---------- */
+.salon-dock-btn {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-strong);
+  color: var(--text-primary);
+  box-shadow: 0 12px 30px rgba(24, 42, 54, 0.22);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.86rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.salon-dock-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.salon-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: relative;
+}
+
+.salon-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  animation: pulseRing 2.1s infinite ease-out;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Ngăn kéo nổi Bàn Trà 42 */
+.salon-panel {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 56px);
+  width: min(350px, calc(100vw - 28px));
+  max-height: min(74dvh, 560px);
+  overflow-y: auto;
+  z-index: 660;
+  padding: 16px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  box-shadow: 0 22px 52px rgba(15, 29, 38, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transform-origin: bottom right;
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s;
+}
+
+.salon-panel.is-closed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.95);
+}
+
+.salon-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.salon-head strong {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+}
+
+.salon-head small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.salon-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.salon-mini-tab {
+  min-height: 36px;
+  padding: 5px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.salon-mini-tab.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.salon-view {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.salon-view.active {
+  display: flex;
+}
+
+/* Công tắc hiệu ứng */
+.decor-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.decor-switch {
+  min-width: 54px;
+  min-height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-strong);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.decor-switch.on {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+/* Đồng hồ quả lắc 1932 */
+.clock-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.clock-readout {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.clock-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Đồng bạc Đại dương chữ Dã xoay 3D */
+.coin-stage {
+  perspective: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 6px;
+}
+
+.silver-coin {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid #9bb2c0;
+  background: radial-gradient(circle at 32% 30%, #f5fbff, #bcd4e7 52%, #6d899a 100%);
+  color: #213744;
+  font-family: var(--font-hanzi);
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 255, 255, 0.35),
+    0 12px 24px rgba(20, 38, 49, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transform-style: preserve-3d;
+}
+
+.silver-coin span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.silver-coin small {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+}
+
+.silver-coin.is-flipping {
+  animation: coinSpin3D 0.95s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+@keyframes coinSpin3D {
+  0% { transform: translateY(0) rotateY(0deg); }
+  45% { transform: translateY(-28px) rotateY(540deg); }
+  100% { transform: translateY(0) rotateY(1080deg); }
+}
+
+.coin-result {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  min-height: 40px;
+}
+
+/* Mật thư sáp đỏ */
+.wax-envelope {
+  position: relative;
+  padding: 16px 14px 14px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, var(--surface-soft), var(--surface-strong));
+  border: 1px dashed var(--border-strong);
+  text-align: center;
+}
+
+.wax-seal-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  margin: 4px auto 10px;
+  border: 2px solid rgba(255, 224, 218, 0.5);
+  background: radial-gradient(circle at 30% 30%, #c85c55, #8c2c27 72%, #5c1a17 100%);
+  color: #fcece8;
+  font-family: var(--font-hanzi);
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(102, 24, 20, 0.38);
+  transition: transform 0.2s ease;
+}
+
+.wax-seal-btn:hover {
+  transform: scale(1.07);
+}
+
+.wax-note-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  color: var(--text-primary);
+  text-align: left;
+  line-height: 1.48;
+  min-height: 62px;
+}
+
+.wax-note-src {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--accent);
+  text-align: right;
+  font-style: normal;
+}
+
+/* Sổ tay mini */
+.mini-notebook {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ---------- 7. TÔN TRỌNG GIẢM CHUYỂN ĐỘNG ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gate-portrait-frame,
+  .salon-pulse::after,
+  .stagger-enter,
+  .silver-coin.is-flipping,
+  .seal-stamp-flash.is-stamping {
+    animation: none !important;
+  }
+
+  .stagger-enter {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .vintage-frame-corner {
+    width: 22px;
+    height: 22px;
+  }
+}
