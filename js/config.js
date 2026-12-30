@@ -3,7 +3,7 @@
    ========================================================================== */
 
 const CHAR_CONFIG = {
-  mainSiteUrl: "#",               // Liên kết Trang Tổng Hợp (nếu có)
+  mainSiteUrl: "https://vennelwyn-del.github.io/Baoungdoinhau/",               // Liên kết Trang Tổng Hợp (nếu có)
   playUrl: "#",                   // Liên kết Google AI Studio / Phiên chơi
   avatarSourceUrl: "assets/1.png",
 
