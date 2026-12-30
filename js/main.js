@@ -31,7 +31,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
   }
 
   function formatTime(sec) {
@@ -83,9 +83,9 @@
     const videoEl = $(videoId);
     const imgEl = $(imgId);
 
-    // Tự động nhận diện nếu người dùng dán file .mp4 vào trường ảnh dự phòng
-    let finalVideo = videoPath || "";
-    let finalImg = fallbackImgPath || "";
+    // Nếu người dùng dán file .mp4 vào trường ảnh dự phòng, tự chuyển sang video
+    let finalVideo = (videoPath || "").trim();
+    let finalImg = (fallbackImgPath || "").trim();
     if (!finalVideo && isVideoPath(finalImg)) {
       finalVideo = finalImg;
       finalImg = "";
@@ -93,28 +93,68 @@
       finalImg = "";
     }
 
+    // Khóa thứ tự lớp: ảnh nền dự phòng (z:1) < video nền (z:2) < lớp sương (z:3)
+    if (imgEl) imgEl.style.zIndex = "1";
+    if (videoEl) videoEl.style.zIndex = "2";
+
+    const showFallbackImg = () => {
+      if (!imgEl || !finalImg) return;
+      if (!imgEl.getAttribute("src")) imgEl.src = finalImg;
+      imgEl.classList.add("loaded");
+    };
+
     if (imgEl && finalImg) {
-      imgEl.src = finalImg;
-      imgEl.onload = () => imgEl.classList.add("loaded");
+      imgEl.onload = () => {
+        // Chỉ hiện ảnh dự phòng khi chưa có video sẵn sàng
+        if (!videoEl || !videoEl.classList.contains("loaded")) {
+          imgEl.classList.add("loaded");
+        }
+      };
       imgEl.onerror = () => imgEl.classList.remove("loaded");
+      imgEl.src = finalImg;
     }
 
     if (videoEl && finalVideo) {
       if (finalImg) videoEl.setAttribute("poster", finalImg);
+      videoEl.setAttribute("muted", "");
+      videoEl.setAttribute("autoplay", "");
+      videoEl.setAttribute("loop", "");
+      videoEl.setAttribute("playsinline", "");
+      videoEl.setAttribute("webkit-playsinline", "");
       videoEl.muted = true;
       videoEl.defaultMuted = true;
       videoEl.loop = true;
       videoEl.playsInline = true;
-      videoEl.src = finalVideo;
 
-      videoEl.addEventListener("loadeddata", () => {
+      const markVideoReady = () => {
         videoEl.classList.add("loaded");
+        if (imgEl) imgEl.classList.remove("loaded");
         syncVideoPlayback();
+      };
+
+      videoEl.addEventListener("loadeddata", markVideoReady);
+      videoEl.addEventListener("canplay", markVideoReady);
+      videoEl.addEventListener("playing", () => {
+        videoEl.classList.add("loaded");
+        if (imgEl) imgEl.classList.remove("loaded");
       });
+
       videoEl.addEventListener("error", () => {
         videoEl.classList.remove("loaded");
+        showFallbackImg();
+        if (videoId === "gateBgVideo") {
+          showToast(`Không tải được video nền "${finalVideo}". Kiểm tra tên file hoặc chuẩn mã hóa H.264.`);
+        }
       });
+
+      videoEl.src = finalVideo;
       videoEl.load();
+
+      if (videoEl.readyState >= 2) {
+        markVideoReady();
+      }
+    } else {
+      showFallbackImg();
     }
   }
 
@@ -123,6 +163,7 @@
     videos.forEach((v) => {
       if (!v.getAttribute("src")) return;
       if (isVideoEnabled) {
+        v.muted = true;
         v.classList.remove("is-paused");
         const p = v.play();
         if (p && typeof p.catch === "function") p.catch(() => {});
@@ -336,8 +377,18 @@
     setSafeLink($("sourceLink"), CHAR_CONFIG.avatarSourceUrl, "Chưa gắn nguồn tư liệu ảnh tại js/config.js.");
 
     // Gắn video nền & ảnh dự phòng cho cả Gate lẫn Trang chính
-    mountBgLayer("gateBgVideo", "gateBgImg", CHAR_CONFIG.gateVideoBg || CHAR_CONFIG.mainVideoBg, CHAR_CONFIG.gateBgPoster || CHAR_CONFIG.pageBg);
-    mountBgLayer("pageBgVideo", "pageBgImg", CHAR_CONFIG.mainVideoBg || CHAR_CONFIG.pageBg, CHAR_CONFIG.pageBg);
+    mountBgLayer(
+      "gateBgVideo",
+      "gateBgImg",
+      CHAR_CONFIG.gateVideoBg || CHAR_CONFIG.mainVideoBg,
+      CHAR_CONFIG.gateBgPoster || CHAR_CONFIG.pageBg
+    );
+    mountBgLayer(
+      "pageBgVideo",
+      "pageBgImg",
+      CHAR_CONFIG.mainVideoBg || (isVideoPath(CHAR_CONFIG.pageBg) ? CHAR_CONFIG.pageBg : ""),
+      isVideoPath(CHAR_CONFIG.pageBg) ? "" : CHAR_CONFIG.pageBg
+    );
 
     if (CHAR_CONFIG.blockBg && !isVideoPath(CHAR_CONFIG.blockBg)) {
       document.querySelectorAll(".block-bg-layer").forEach((el) => {
@@ -659,6 +710,11 @@
     if ($("gateThemeBtn")) $("gateThemeBtn").addEventListener("click", toggleTheme);
     if ($("btnVideoToggle")) $("btnVideoToggle").addEventListener("click", toggleBgVideo);
     if ($("gateVideoBtn")) $("gateVideoBtn").addEventListener("click", toggleBgVideo);
+
+    // Chạm màn hình lần đầu kích hoạt lại video nền nếu trình duyệt di động chặn autoplay
+    document.addEventListener("pointerdown", () => {
+      if (isVideoEnabled) syncVideoPlayback();
+    }, { once: true });
 
     const closeGate = (playMusic) => {
       if ($("gateOverlay")) $("gateOverlay").classList.add("is-hidden");
