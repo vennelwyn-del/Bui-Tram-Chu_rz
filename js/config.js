@@ -17,11 +17,11 @@ const CHAR_CONFIG = {
     {
       title: "Đường Hà Phi Đêm Mưa",
       artist: "Tô Giới Pháp · FM 1932",
-      url: "assets/bgm-1932.mp3" // VD: "./assets/bgm-1932.mp3"
+      url: "assets/audio1.mp3" // VD: "./assets/bgm-1932.mp3"
     },
     {
-      title: "Đèn Vàng Bến Thượng Hải",
-      artist: "Dạ Khúc Thu Đông",
+      title: "金桂酿秋",
+      artist: "金金金金金",
       url: "assets/bgm-Thu-Dong.mp3"
     }
   ],
@@ -108,7 +108,7 @@ const CHAR_CONFIG = {
       pronoun: "ông Phùng / A Niệm",
       role: "Quản gia (58t) & Nha hoàn riêng (19t)",
       meta: "Nhân sự nòng cốt trong Dương lâu số 42",
-      img: "assets/7.png",
+      img: "",
       desc: "Ông Phùng trung thành tuyệt đối với Bùi Trầm Chu, giữ cổng và máy điện thoại tầng 1. Nha hoàn A Niệm hầu cận riêng cho bạn, lanh lợi và kín miệng.",
       tags: ["Sổ danh thiếp", "Điện thoại tầng 1", "Bánh hạt dẻ nóng"]
     },
@@ -120,7 +120,7 @@ const CHAR_CONFIG = {
       pronoun: "Phó quan Khâu",
       role: "Phó quan quân vụ (31t) · Công chứng viên Bernard & Nhà ngoại [HỌ]",
       meta: "Thân tín Bùi Trầm Chu · Tòa án Đặc khu & Ngân hàng Hoa thương",
-      img: "assets/8.png",
+      img: "",
       desc: "Phó quan Khâu Minh Viễn phụ trách an ninh ngoài vườn và điều tra đường phố cho Bùi Trầm Chu. Gia tộc nhà ngoại tự động đồng bộ theo họ của bạn ở Turn 0 ([HỌ] Vĩnh Khang, Tiêu Thục Trân, [HỌ] Gia Thành).",
       tags: ["Luật Tô giới Pháp", "Câu lạc bộ Pháp kiều", "Ngân hàng Đông Dương"]
     }
@@ -133,7 +133,7 @@ const CHAR_CONFIG = {
       ownerName: "Bùi Trầm Chu",
       title: "Quân Phục Dạ Xám & Măng Tô Đen",
       scent: "Gỗ tuyết tùng khô, thuốc lá Anh & giấy mực",
-      img: "assets/2.png",
+      img: "assets/7.png",
       desc: "Bốt da quân vụ hoặc âu phục ba mảnh tối màu kèm đồng hồ dây da mặt men trắng. Vết chai mỏng bên đốt ngón trỏ phải; găng da đen tháo từng ngón khi bước qua ngưỡng cửa."
     },
     {
@@ -141,7 +141,7 @@ const CHAR_CONFIG = {
       ownerName: "Bùi Trầm Chu",
       title: "Hộp Thuốc Lá Anh & Bật Lửa Đồng Cổ",
       scent: "Luôn dập sạch ngoài phòng ngủ & nhà kính",
-      img: "assets/3.png",
+      img: "assets/8.png",
       desc: "Thuốc lá 1932 không có đầu lọc; hắn hay gõ đầu điếu thuốc một lần xuống nắp hộp thiếc rồi đặt yên lên bàn không hút."
     },
     {
@@ -149,7 +149,7 @@ const CHAR_CONFIG = {
       ownerName: "Trịnh Thanh Hoài",
       title: "Vest Ba Mảnh & Đồng Hồ Quả Quýt Bạc",
       scent: "Cồn sát trùng Paris pha tuyết tùng thanh sạch",
-      img: "assets/4.png",
+      img: "assets/9.png",
       desc: "Cặp da y tế nâu sậm, áo choàng trắng tại phòng khám số 18. Luôn bấm đóng nắp đồng hồ quả quýt bạc gọn gàng ngay sau khi bắt mạch."
     },
     {
@@ -157,7 +157,7 @@ const CHAR_CONFIG = {
       ownerName: "Mạnh Hạc Niên",
       title: "Vest Tuýt Anh & Gậy Batoong Gỗ Mun",
       scent: "Gỗ đàn hương khô",
-      img: "assets/5.png",
+      img: "assets/10.png",
       desc: "Vest xám tro hoặc trường bào lụa sẫm, gậy đầu ngà voi và nhẫn ngọc bích ở ngón cái hay xoay nhẹ khi tính toán thế cờ."
     },
     {
@@ -165,7 +165,7 @@ const CHAR_CONFIG = {
       ownerName: "Lâu Dã",
       title: "Măng Tô Đen & Đồng Bạc Khắc Chữ “Dã”",
       scent: "Thuốc lá cuốn bến tàu & hơi ẩm sông Hoàng Phố",
-      img: "assets/6.png",
+      img: "assets/11.png",
       desc: "Áo cổ cao tối màu, găng da hở ngón và đồng bạc Đại dương khắc vết đao chữ “Dã” lật hai vòng qua đốt tay."
     },
     {
@@ -173,7 +173,7 @@ const CHAR_CONFIG = {
       ownerName: "Phan Vãn Đường & Bùi Tĩnh Lan",
       title: "Sườn Xám Gấm & Ngọc Trai Pháp Kiều",
       scent: "Hoa nhài phấn Pháp (Phan) · Trầm hương (Cô ruột)",
-      img: "assets/7.png",
+      img: "assets/12.png",
       desc: "Sườn xám lam tro hoặc nhung tím than, khăn choàng lông thú trắng cùng chuỗi ngọc trai cổ điển cho những buổi trà chiều và dạ tiệc Chủ Nhật."
     }
   ],
