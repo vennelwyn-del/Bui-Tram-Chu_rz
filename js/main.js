@@ -1,0 +1,818 @@
+/* ==========================================================================
+   HỘ THÀNH SƯƠNG THU (1932) — LOGIC TƯƠNG TÁC ĐA NỀN TẢNG (PC / ANDROID / IOS)
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+
+  /* -------------------- BIẾN TRẠNG THÁI CHUNG -------------------- */
+  let currentTrackIndex = 0;
+  let isBgmPlaying = false;
+  let isBgmLoop = true;
+  let activeVoiceBtn = null;
+  let voiceQueueActive = false;
+  let voiceQueueIndex = 0;
+  let focusedNodeId = null;
+  let toastTimer = null;
+
+  /* -------------------- TIỆN ÍCH CHUNG -------------------- */
+  function showToast(msg) {
+    const el = $("toastMsg");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  }
+
+  function setSafeLink(el, url, fallbackMsg) {
+    if (!el) return;
+    const valid = url && url !== "#";
+    el.href = valid ? url : "#";
+    if (!valid) {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast(fallbackMsg || "Hãy gắn đường dẫn trong js/config.js trước khi mở.");
+      });
+    }
+  }
+
+  /* -------------------- CHẾ ĐỘ SÁNG / TỐI -------------------- */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("htst_theme", theme);
+    } catch (e) {}
+
+    const isDark = theme === "dark";
+    const meta = $("metaThemeColor");
+    if (meta) meta.setAttribute("content", isDark ? "#0d161c" : "#D4E5EF");
+
+    const btnTheme = $("btnTheme");
+    const gateThemeBtn = $("gateThemeBtn");
+    if (btnTheme) btnTheme.textContent = isDark ? "☀" : "☾";
+    if (gateThemeBtn) gateThemeBtn.textContent = isDark ? "☀ Chế độ Sáng" : "☾ Chế độ Tối";
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(cur === "dark" ? "light" : "dark");
+  }
+
+  /* -------------------- CHUYỂN TAB "ẤN ĐÂU CHUYỂN TỚI ĐÓ" -------------------- */
+  function switchTab(tabId) {
+    const panels = document.querySelectorAll(".tab-panel");
+    const btns = document.querySelectorAll(".tab-btn, .drawer-tab-btn");
+    let found = false;
+
+    panels.forEach((p) => {
+      const match = p.id === tabId;
+      p.classList.toggle("active", match);
+      if (match) found = true;
+    });
+
+    if (!found) return;
+
+    btns.forEach((b) => {
+      const isMatch = b.dataset.tab === tabId;
+      b.classList.toggle("active", isMatch);
+      if (isMatch && b.classList.contains("tab-btn") && b.scrollIntoView) {
+        b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (tabId === "tab-board") {
+      requestAnimationFrame(() => drawBoardWires(focusedNodeId));
+    }
+
+    closeMobileDrawer();
+  }
+
+  /* -------------------- MOBILE DRAWER -------------------- */
+  function openMobileDrawer() {
+    const d = $("mobileDrawer");
+    if (!d) return;
+    d.classList.add("open");
+    d.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+  }
+
+  function closeMobileDrawer() {
+    const d = $("mobileDrawer");
+    if (!d) return;
+    d.classList.remove("open");
+    d.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+  }
+
+  /* -------------------- LIGHTBOX ZOOM ẢNH -------------------- */
+  function openLightbox(src, caption) {
+    if (!src) return;
+    const modal = $("lightboxModal");
+    const img = $("lightboxImg");
+    const cap = $("lightboxCaption");
+    if (!modal || !img) return;
+    img.src = src;
+    img.alt = caption || "";
+    if (cap) cap.textContent = caption || "";
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+  }
+
+  function closeLightbox() {
+    const modal = $("lightboxModal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+
+  /* -------------------- HỆ THỐNG RADIO FM & NHẠC NỀN -------------------- */
+  function getTrack(index) {
+    const list = CHAR_CONFIG.bgmPlaylist || [];
+    if (!list.length) return { title: "Chưa có nhạc nền", artist: "Cấu hình tại js/config.js", url: "" };
+    const safeIdx = ((index % list.length) + list.length) % list.length;
+    currentTrackIndex = safeIdx;
+    return list[safeIdx];
+  }
+
+  function updateRadioUI() {
+    const track = getTrack(currentTrackIndex);
+    if ($("radioTrackTitle")) $("radioTrackTitle").textContent = track.title;
+    if ($("radioTrackArtist")) $("radioTrackArtist").textContent = track.artist;
+    if ($("miniTrackName")) $("miniTrackName").textContent = track.title;
+
+    const playTxt = isBgmPlaying ? "❚❚" : "▶";
+    if ($("btnPlayPauseBgm")) $("btnPlayPauseBgm").textContent = playTxt;
+    if ($("btnMiniBgm")) $("btnMiniBgm").textContent = playTxt;
+    if ($("btnRadioToggle")) $("btnRadioToggle").classList.toggle("is-playing", isBgmPlaying);
+    if ($("radioBtnLabel")) $("radioBtnLabel").textContent = isBgmPlaying ? "♪ Đang phát ▾" : "♪ Radio ▾";
+  }
+
+  function loadAndPlayBgm(index, shouldPlay) {
+    const audio = $("bgmAudio");
+    const track = getTrack(index);
+    updateRadioUI();
+
+    if (!audio) return;
+    if (!track.url) {
+      if (shouldPlay) showToast("Chưa gắn link nhạc nền trong js/config.js (bgmPlaylist).");
+      isBgmPlaying = false;
+      updateRadioUI();
+      return;
+    }
+
+    if (audio.dataset.src !== track.url) {
+      audio.src = track.url;
+      audio.dataset.src = track.url;
+      audio.load();
+    }
+    audio.loop = isBgmLoop;
+
+    if (shouldPlay) {
+      stopVoicePlayback();
+      const promise = audio.play();
+      if (promise && typeof promise.then === "function") {
+        promise
+          .then(() => {
+            isBgmPlaying = true;
+            updateRadioUI();
+          })
+          .catch(() => {
+            isBgmPlaying = false;
+            updateRadioUI();
+            showToast("Trình duyệt chặn phát tự động. Hãy chạm lại nút Phát.");
+          });
+      }
+    } else {
+      audio.pause();
+      isBgmPlaying = false;
+      updateRadioUI();
+    }
+  }
+
+  function toggleBgm() {
+    loadAndPlayBgm(currentTrackIndex, !isBgmPlaying);
+  }
+
+  /* -------------------- HỆ THỐNG VOICE ARCHIVE -------------------- */
+  function stopVoicePlayback() {
+    const vAudio = $("voiceAudio");
+    voiceQueueActive = false;
+    if (vAudio) {
+      vAudio.pause();
+      vAudio.currentTime = 0;
+    }
+    document.querySelectorAll(".voice-card").forEach((c) => c.classList.remove("is-playing"));
+    activeVoiceBtn = null;
+  }
+
+  function playVoiceByIndex(idx) {
+    const voices = CHAR_CONFIG.voices || [];
+    const item = voices[idx];
+    const vAudio = $("voiceAudio");
+    if (!item || !vAudio) return;
+
+    if (!item.url) {
+      stopVoicePlayback();
+      showToast(`Chưa gắn link file voice "${item.title}" trong js/config.js.`);
+      return;
+    }
+
+    if (isBgmPlaying) loadAndPlayBgm(currentTrackIndex, false);
+
+    document.querySelectorAll(".voice-card").forEach((c) => c.classList.remove("is-playing"));
+    const card = document.querySelector(`.voice-card[data-vindex="${idx}"]`);
+    if (card) card.classList.add("is-playing");
+    activeVoiceBtn = idx;
+
+    vAudio.src = item.url;
+    vAudio.load();
+    const p = vAudio.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        stopVoicePlayback();
+        showToast("Không phát được tệp âm thanh. Kiểm tra đường dẫn trong js/config.js.");
+      });
+    }
+  }
+
+  /* -------------------- DỰNG GIAO DIỆN TỪ CONFIG -------------------- */
+  function initMediaAndLinks() {
+    setSafeLink($("gateMainSite"), CHAR_CONFIG.mainSiteUrl, "Hãy cấu hình mainSiteUrl trong js/config.js.");
+    setSafeLink($("mainSiteTop"), CHAR_CONFIG.mainSiteUrl, "Hãy cấu hình mainSiteUrl trong js/config.js.");
+    setSafeLink($("mainSiteBottom"), CHAR_CONFIG.mainSiteUrl, "Hãy cấu hình mainSiteUrl trong js/config.js.");
+
+    setSafeLink($("playLink"), CHAR_CONFIG.playUrl, "Hãy dán link Google AI Studio vào playUrl trong js/config.js.");
+    setSafeLink($("drawerPlayLink"), CHAR_CONFIG.playUrl, "Hãy dán link Google AI Studio vào playUrl trong js/config.js.");
+    setSafeLink($("guidePlayLink"), CHAR_CONFIG.playUrl, "Hãy dán link Google AI Studio vào playUrl trong js/config.js.");
+    setSafeLink($("sourceLink"), CHAR_CONFIG.avatarSourceUrl, "Chưa gắn nguồn ảnh trong js/config.js.");
+
+    if (CHAR_CONFIG.pageBg && $("pageBgImg")) {
+      $("pageBgImg").src = CHAR_CONFIG.pageBg;
+      $("pageBgImg").onload = () => $("pageBgImg").classList.add("loaded");
+    }
+
+    if (CHAR_CONFIG.blockBg) {
+      document.querySelectorAll(".block-bg-layer").forEach((el) => {
+        el.style.backgroundImage = `url("${CHAR_CONFIG.blockBg}")`;
+        el.classList.add("has-img");
+      });
+    }
+
+    const portrait = CHAR_CONFIG.heroPortrait;
+    const setupImg = (imgEl, fallbackEl) => {
+      if (!imgEl || !fallbackEl) return;
+      if (!portrait) {
+        imgEl.style.display = "none";
+        fallbackEl.style.display = "flex";
+        return;
+      }
+      imgEl.src = portrait;
+      imgEl.onload = () => {
+        imgEl.style.display = "block";
+        fallbackEl.style.display = "none";
+      };
+      imgEl.onerror = () => {
+        imgEl.style.display = "none";
+        fallbackEl.style.display = "flex";
+      };
+    };
+    setupImg($("gateImg"), $("gateFallback"));
+    setupImg($("charImg"), $("portraitFallback"));
+
+    const heroPhotoBtn = $("heroPhotoBtn");
+    if (heroPhotoBtn) {
+      heroPhotoBtn.addEventListener("click", () => {
+        if (portrait) {
+          openLightbox(portrait, "Bùi Trầm Chu · Dương lâu số 42 đường Hà Phi (1932)");
+        } else {
+          showToast("Thêm ảnh chân dung tại heroPortrait trong js/config.js để phóng to.");
+        }
+      });
+    }
+  }
+
+  function renderCast(filter = "all") {
+    const grid = $("castGrid");
+    if (!grid) return;
+    const list = (CHAR_CONFIG.cast || []).filter((c) => filter === "all" || c.group === filter);
+
+    grid.innerHTML = list
+      .map(
+        (c) => `
+      <article class="cast-card frosted-panel">
+        <div class="cast-top">
+          <div class="cast-avatar-box" data-zoom="${c.img || ""}" data-cap="${c.name} — ${c.role}">
+            ${
+              c.img
+                ? `<img src="${c.img}" alt="${c.name}" loading="lazy" />`
+                : `<div class="cast-fallback">${c.hanzi}</div>`
+            }
+          </div>
+          <div>
+            <h3 class="cast-name">${c.name}</h3>
+            <p class="cast-role">${c.role}</p>
+            <div class="cast-meta">${c.meta} · Đại từ: <strong>${c.pronoun}</strong></div>
+          </div>
+        </div>
+        <p class="cast-desc">${c.desc}</p>
+        <div class="cast-tags">
+          ${c.tags.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  function renderWardrobe(filter = "all") {
+    const grid = $("wardrobeGrid");
+    if (!grid) return;
+    const list = (CHAR_CONFIG.wardrobe || []).filter((w) => filter === "all" || w.owner === filter);
+
+    grid.innerHTML = list
+      .map(
+        (w) => `
+      <article class="wardrobe-card frosted-panel">
+        <div class="wardrobe-img-box" data-zoom="${w.img || ""}" data-cap="${w.ownerName} · ${w.title}">
+          ${
+            w.img
+              ? `<img src="${w.img}" alt="${w.title}" loading="lazy" />`
+              : `<div class="portrait-fallback"><span class="hanzi-big">衣</span><small>${w.ownerName}</small></div>`
+          }
+        </div>
+        <span class="voice-tag">${w.ownerName}</span>
+        <h4>${w.title}</h4>
+        <p>${w.desc}</p>
+        <div class="cast-tags"><span class="mini-tag">Mùi hương: ${w.scent}</span></div>
+      </article>`
+      )
+      .join("");
+  }
+
+  function renderLocations() {
+    const grid = $("locationGrid");
+    if (!grid) return;
+    grid.innerHTML = (CHAR_CONFIG.locations || [])
+      .map(
+        (loc) => `
+      <article class="loc-card frosted-panel">
+        <div class="loc-img-box" data-zoom="${loc.img || ""}" data-cap="${loc.title} (${loc.zone})">
+          ${
+            loc.img
+              ? `<img src="${loc.img}" alt="${loc.title}" loading="lazy" />`
+              : `<div class="portrait-fallback"><span class="hanzi-big">沪</span><small>${loc.zone}</small></div>`
+          }
+        </div>
+        <span class="voice-tag">${loc.zone}</span>
+        <h4>${loc.title}</h4>
+        <p>${loc.desc}</p>
+      </article>`
+      )
+      .join("");
+  }
+
+  function renderQuotes(charKey = "bui") {
+    const stage = $("quoteStage");
+    if (!stage) return;
+    const items = (CHAR_CONFIG.quotes && CHAR_CONFIG.quotes[charKey]) || [];
+    stage.innerHTML = items
+      .map(
+        (q) => `
+      <div style="margin-bottom:14px;">
+        <blockquote>${q.line}</blockquote>
+        <cite>— ${q.context}</cite>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderVoices() {
+    const grid = $("voiceGrid");
+    if (!grid) return;
+    const voices = CHAR_CONFIG.voices || [];
+    grid.innerHTML = voices
+      .map(
+        (v, idx) => `
+      <div class="voice-card" data-vindex="${idx}">
+        <div class="voice-top">
+          <div>
+            <span class="voice-tag">${v.tag}</span>
+            <div class="voice-title">${v.title}</div>
+          </div>
+          <button type="button" class="voice-play-btn" data-playvoice="${idx}">
+            <span class="voice-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span>Nghe</span>
+          </button>
+        </div>
+        <p class="voice-line">${v.line}</p>
+      </div>`
+      )
+      .join("");
+  }
+
+  /* -------------------- SƠ ĐỒ QUAN HỆ SVG -------------------- */
+  function initBoardNodeThumbs() {
+    const thumbs = CHAR_CONFIG.boardNodes || {};
+    document.querySelectorAll(".node-thumb[data-thumb]").forEach((el) => {
+      const key = el.dataset.thumb;
+      if (thumbs[key]) {
+        el.innerHTML = `<img src="${thumbs[key]}" alt="${key}" />`;
+      }
+    });
+  }
+
+  function drawBoardWires(focusId = null) {
+    const canvas = $("boardCanvas");
+    const svg = $("wiresSvg");
+    const labelsWrap = $("wireLabels");
+    if (!canvas || !svg || !labelsWrap) return;
+
+    const cRect = canvas.getBoundingClientRect();
+    if (!cRect.width || !cRect.height) return;
+
+    svg.setAttribute("viewBox", `0 0 ${cRect.width} ${cRect.height}`);
+    svg.innerHTML = "";
+    labelsWrap.innerHTML = "";
+
+    const edges = CHAR_CONFIG.boardEdges || [];
+    const connectedSet = new Set();
+    if (focusId) connectedSet.add(focusId);
+
+    const accentColor = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#547689";
+
+    edges.forEach((edge, i) => {
+      const fromEl = $(`node-${edge.from}`);
+      const toEl = $(`node-${edge.to}`);
+      if (!fromEl || !toEl) return;
+
+      const r1 = fromEl.getBoundingClientRect();
+      const r2 = toEl.getBoundingClientRect();
+      const x1 = r1.left - cRect.left + r1.width / 2;
+      const y1 = r1.top - cRect.top + r1.height / 2;
+      const x2 = r2.left - cRect.left + r2.width / 2;
+      const y2 = r2.top - cRect.top + r2.height / 2;
+
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const curveOffset = i % 2 === 0 ? -18 : 18;
+      const cx = mx;
+      const cy = my + curveOffset;
+
+      const isRelevant = !focusId || edge.from === focusId || edge.to === focusId;
+      if (focusId && isRelevant) {
+        connectedSet.add(edge.from);
+        connectedSet.add(edge.to);
+      }
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`);
+      path.setAttribute("stroke", accentColor);
+      path.classList.add("wire-path");
+      if (edge.dashed) path.classList.add("dashed");
+      if (focusId) path.classList.add(isRelevant ? "active" : "dimmed");
+      svg.appendChild(path);
+
+      const tag = document.createElement("span");
+      tag.className = "wire-tag";
+      if (focusId && !isRelevant) tag.classList.add("dimmed");
+      tag.style.left = `${(x1 + 2 * cx + x2) / 4}px`;
+      tag.style.top = `${(y1 + 2 * cy + y2) / 4}px`;
+      tag.textContent = edge.label;
+      labelsWrap.appendChild(tag);
+    });
+
+    document.querySelectorAll(".board-node").forEach((node) => {
+      const id = node.id.replace("node-", "");
+      node.classList.toggle("focused", id === focusId);
+      node.classList.toggle("dimmed", Boolean(focusId) && !connectedSet.has(id));
+    });
+  }
+
+  /* -------------------- HỒ SƠ TURN 0 & SAO CHÉP -------------------- */
+  function buildDossierText() {
+    const val = (id, def = "[Tự động]") => {
+      const el = $(id);
+      return el && el.value.trim() ? el.value.trim() : def;
+    };
+
+    return `,˚˙✧˖° I. ĐỊNH DANH & NGOẠI HÌNH 𓂃 ࣪ ִֶָ🪽་༘࿐
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Họ và tên đầy đủ (Họ sẽ tự động đồng bộ sang gia tộc ngân hàng nhà ngoại): ${val("fFullName")}
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tuổi (Bắt buộc từ 18 tuổi trở lên — cố định giới tính Nữ): ${val("fAge", "23")}
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Đại từ ngôi thứ 3 dùng trong lời dẫn & HUD (Chọn "cô" hoặc "nàng" — mặc định "cô"): ${val("fPronoun", "cô")}
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Cách bạn xưng hô / gọi Bùi Trầm Chu lúc đầu (VD: "Em – Tiên sinh", "Tôi – Bùi tiên sinh"): ${val("fAddress", "Tôi – Bùi tiên sinh")}
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Ngoại hình, Phong cách ăn mặc & Mùi hương đặc trưng: ${val("fAppearance")}
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Thể trạng & Vật dụng mang theo (Mặc định có [Chìa khóa đồng nhỏ di vật của mẹ]; khỏe mạnh hay có bệnh nền, mang thêm đồ gì tùy chọn): ${val("fHealthItems", "Khỏe mạnh, mang [Chìa khóa đồng nhỏ di vật của mẹ]")}
+
+˚────୨ৎ────ִֶָ
+
+,｡‎ꫂ᭪݁｡ II. CHIỀU SÂU, CHẾ ĐỘ 18+ & KHỞI ĐẦU ,,🪽་༘
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tính cách bề ngoài & Thái độ thực sự với Bùi Trầm Chu / Nhà ngoại: ${val("fPersonality")}
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Năng lực ẩn, Bí mật cá nhân hoặc Điểm yếu (Khóa kín — không ai biết cho tới khi lộ trong truyện; VD: bắn súng, giỏi mật mã/tài chính, ngoại ngữ, y thuật...): ${val("fSecret")}
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Chế độ Thân mật / 18+ (Chọn 1 trong 2): ${val("fIntimacyMode", "[1] Kiềm chế")}
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tùy chỉnh nhỏ bối cảnh mở màn hoặc NPC nhà ngoại tự đặt (Để trống sẽ mở màn mặc định chiều mưa 03/11/1932 tại Nhà kính số 42 đường Hà Phi): ${val("fCustomStart")}`;
+  }
+
+  function validateAgeIfFilled() {
+    const rawAge = $("fAge") ? $("fAge").value.trim() : "";
+    if (!rawAge) return true;
+    const ageNum = Number(rawAge);
+    if (!Number.isFinite(ageNum) || ageNum < 18) {
+      showToast("Nhân vật bắt buộc từ 18 tuổi trở lên.");
+      return false;
+    }
+    return true;
+  }
+
+  async function copyProfileText() {
+    if (!validateAgeIfFilled()) return;
+    const txt = buildDossierText();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast("Đã sao chép Hồ Sơ Định Danh chuẩn Turn 0!");
+    } catch (e) {
+      if ($("rawBox") && $("rawOutput")) {
+        $("rawOutput").textContent = txt;
+        $("rawBox").hidden = false;
+      }
+      showToast("Trình duyệt chặn tự sao chép — đã mở khung văn bản để bạn tự copy.");
+    }
+  }
+
+  /* -------------------- GẮN TOÀN BỘ SỰ KIỆN -------------------- */
+  function bindEvents() {
+    applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+    if ($("btnTheme")) $("btnTheme").addEventListener("click", toggleTheme);
+    if ($("gateThemeBtn")) $("gateThemeBtn").addEventListener("click", toggleTheme);
+
+    const closeGate = (playMusic) => {
+      if ($("gateOverlay")) $("gateOverlay").classList.add("is-hidden");
+      if (playMusic) loadAndPlayBgm(currentTrackIndex, true);
+    };
+    if ($("btnEnterMusic")) $("btnEnterMusic").addEventListener("click", () => closeGate(true));
+    if ($("btnEnterSilent")) $("btnEnterSilent").addEventListener("click", () => closeGate(false));
+    if ($("btnReopenGate")) {
+      $("btnReopenGate").addEventListener("click", () => {
+        if ($("gateOverlay")) $("gateOverlay").classList.remove("is-hidden");
+      });
+    }
+
+    document.querySelectorAll(".tab-btn, .drawer-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll(".jump-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.jump));
+    });
+
+    if ($("btnDrawerOpen")) $("btnDrawerOpen").addEventListener("click", openMobileDrawer);
+    if ($("btnDrawerClose")) $("btnDrawerClose").addEventListener("click", closeMobileDrawer);
+    if ($("drawerBackdrop")) $("drawerBackdrop").addEventListener("click", closeMobileDrawer);
+
+    const toggleRadioPop = (forceState) => {
+      const pop = $("radioPopover");
+      const btn = $("btnRadioToggle");
+      if (!pop || !btn) return;
+      const nextHidden = typeof forceState === "boolean" ? forceState : !pop.hidden;
+      pop.hidden = nextHidden;
+      btn.setAttribute("aria-expanded", String(!nextHidden));
+    };
+
+    if ($("btnRadioToggle")) $("btnRadioToggle").addEventListener("click", () => toggleRadioPop());
+    if ($("btnCloseRadio")) $("btnCloseRadio").addEventListener("click", () => toggleRadioPop(true));
+    if ($("btnPlayPauseBgm")) $("btnPlayPauseBgm").addEventListener("click", toggleBgm);
+    if ($("btnMiniBgm")) $("btnMiniBgm").addEventListener("click", toggleBgm);
+    if ($("btnPrevTrack")) $("btnPrevTrack").addEventListener("click", () => loadAndPlayBgm(currentTrackIndex - 1, true));
+    if ($("btnNextTrack")) $("btnNextTrack").addEventListener("click", () => loadAndPlayBgm(currentTrackIndex + 1, true));
+    if ($("btnLoopBgm")) {
+      $("btnLoopBgm").addEventListener("click", () => {
+        isBgmLoop = !isBgmLoop;
+        $("btnLoopBgm").setAttribute("aria-pressed", String(isBgmLoop));
+        if ($("bgmAudio")) $("bgmAudio").loop = isBgmLoop;
+      });
+    }
+
+    const bgmAudio = $("bgmAudio");
+    if (bgmAudio) {
+      bgmAudio.addEventListener("timeupdate", () => {
+        if ($("radioCurrent")) $("radioCurrent").textContent = formatTime(bgmAudio.currentTime);
+        if ($("radioDuration")) $("radioDuration").textContent = formatTime(bgmAudio.duration);
+        if ($("radioSeek") && bgmAudio.duration) {
+          $("radioSeek").value = String(Math.floor((bgmAudio.currentTime / bgmAudio.duration) * 100));
+        }
+      });
+      bgmAudio.addEventListener("ended", () => {
+        if (!isBgmLoop) loadAndPlayBgm(currentTrackIndex + 1, true);
+      });
+    }
+
+    if ($("radioSeek")) {
+      $("radioSeek").addEventListener("input", (e) => {
+        if (bgmAudio && bgmAudio.duration) {
+          bgmAudio.currentTime = (Number(e.target.value) / 100) * bgmAudio.duration;
+        }
+      });
+    }
+
+    if ($("castFilterBar")) {
+      $("castFilterBar").addEventListener("click", (e) => {
+        const pill = e.target.closest(".filter-pill");
+        if (!pill) return;
+        $("castFilterBar").querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderCast(pill.dataset.filter);
+      });
+    }
+
+    if ($("wardrobeFilterBar")) {
+      $("wardrobeFilterBar").addEventListener("click", (e) => {
+        const pill = e.target.closest(".filter-pill");
+        if (!pill) return;
+        $("wardrobeFilterBar").querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderWardrobe(pill.dataset.wfilter);
+      });
+    }
+
+    document.body.addEventListener("click", (e) => {
+      const box = e.target.closest("[data-zoom]");
+      if (!box) return;
+      const src = box.dataset.zoom;
+      if (src) {
+        openLightbox(src, box.dataset.cap || "");
+      } else {
+        showToast("Mục này chưa gắn đường dẫn ảnh trong js/config.js.");
+      }
+    });
+
+    if ($("btnCloseLightbox")) $("btnCloseLightbox").addEventListener("click", closeLightbox);
+    if ($("lightboxModal")) {
+      $("lightboxModal").addEventListener("click", (e) => {
+        if (e.target === $("lightboxModal")) closeLightbox();
+      });
+    }
+
+    document.querySelectorAll(".board-node").forEach((node) => {
+      node.addEventListener("click", () => {
+        const id = node.id.replace("node-", "");
+        focusedNodeId = focusedNodeId === id ? null : id;
+        drawBoardWires(focusedNodeId);
+      });
+    });
+
+    if ($("btnResetBoard")) {
+      $("btnResetBoard").addEventListener("click", () => {
+        focusedNodeId = null;
+        drawBoardWires(null);
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      if ($("tab-board") && $("tab-board").classList.contains("active")) {
+        drawBoardWires(focusedNodeId);
+      }
+    });
+
+    if ($("quoteFilterBar")) {
+      $("quoteFilterBar").addEventListener("click", (e) => {
+        const pill = e.target.closest(".filter-pill");
+        if (!pill) return;
+        $("quoteFilterBar").querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderQuotes(pill.dataset.qchar);
+      });
+    }
+
+    if ($("voiceGrid")) {
+      $("voiceGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-playvoice]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.playvoice);
+        if (activeVoiceBtn === idx) {
+          stopVoicePlayback();
+        } else {
+          voiceQueueActive = false;
+          playVoiceByIndex(idx);
+        }
+      });
+    }
+
+    if ($("btnPlayAllVoice")) {
+      $("btnPlayAllVoice").addEventListener("click", () => {
+        voiceQueueActive = true;
+        voiceQueueIndex = 0;
+        playVoiceByIndex(0);
+      });
+    }
+
+    if ($("btnStopVoice")) $("btnStopVoice").addEventListener("click", stopVoicePlayback);
+
+    const vAudio = $("voiceAudio");
+    if (vAudio) {
+      vAudio.addEventListener("ended", () => {
+        const list = CHAR_CONFIG.voices || [];
+        if (voiceQueueActive && voiceQueueIndex + 1 < list.length) {
+          voiceQueueIndex += 1;
+          playVoiceByIndex(voiceQueueIndex);
+        } else {
+          stopVoicePlayback();
+        }
+      });
+    }
+
+    if ($("cmdTabs")) {
+      $("cmdTabs").addEventListener("click", (e) => {
+        const pill = e.target.closest(".filter-pill");
+        if (!pill) return;
+        $("cmdTabs").querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const key = pill.dataset.cmd;
+        if ($("cmdPreview")) {
+          $("cmdPreview").textContent = (CHAR_CONFIG.commandSamples && CHAR_CONFIG.commandSamples[key]) || "";
+        }
+      });
+    }
+
+    if ($("btnPreviewRaw")) {
+      $("btnPreviewRaw").addEventListener("click", () => {
+        if (!validateAgeIfFilled()) return;
+        if ($("rawBox") && $("rawOutput")) {
+          $("rawOutput").textContent = buildDossierText();
+          $("rawBox").hidden = false;
+        }
+      });
+    }
+
+    if ($("btnCloseRaw")) {
+      $("btnCloseRaw").addEventListener("click", () => {
+        if ($("rawBox")) $("rawBox").hidden = true;
+      });
+    }
+
+    if ($("btnResetForm")) {
+      $("btnResetForm").addEventListener("click", () => {
+        if ($("dossierForm")) $("dossierForm").reset();
+        if ($("rawBox")) $("rawBox").hidden = true;
+        showToast("Đã khôi phục mẫu Hồ Sơ Định Danh.");
+      });
+    }
+
+    if ($("btnCopyProfile")) $("btnCopyProfile").addEventListener("click", copyProfileText);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeMobileDrawer();
+        toggleRadioPop(true);
+      }
+    });
+  }
+
+  /* -------------------- KHỞI CHẠY -------------------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    initMediaAndLinks();
+    updateRadioUI();
+    renderCast("all");
+    renderWardrobe("all");
+    renderLocations();
+    initBoardNodeThumbs();
+    renderQuotes("bui");
+    renderVoices();
+
+    if ($("cmdPreview") && CHAR_CONFIG.commandSamples) {
+      $("cmdPreview").textContent = CHAR_CONFIG.commandSamples.thanbao || "";
+    }
+
+    bindEvents();
+  });
+})();
