@@ -5,24 +5,24 @@
 const CHAR_CONFIG = {
   mainSiteUrl: "#",     // Dán link Website chính của bạn (VD: https://vennelwyn-del.github.io/...)
   playUrl: "#",         // Dán link Google AI Studio hoặc link bot của bạn
-  avatarSourceUrl: "#", // Nguồn ảnh chân dung Bùi Trầm Chu (nếu có)
+  avatarSourceUrl: "assets/1.png", // Nguồn ảnh chân dung Bùi Trầm Chu (nếu có)
 
   /* Ảnh chung toàn trang & chân dung trung tâm */
-  heroPortrait: "", // VD: "./assets/bui-tram-chu.png" hoặc link https://...
-  pageBg: "",       // Ảnh nền mờ phủ toàn trang (tùy chọn)
-  blockBg: "",      // 1 ảnh mờ phủ nhẹ lên các khung kính (tùy chọn)
+  heroPortrait: "assets/1.png", // VD: "./assets/bui-tram-chu.png" hoặc link https://...
+  pageBg: "assets/bg.mp4",       // Ảnh nền mờ phủ toàn trang (tùy chọn)
+  blockBg: "assets/1.png",      // 1 ảnh mờ phủ nhẹ lên các khung kính (tùy chọn)
 
   /* Danh sách nhạc nền Radio FM (Hỗ trợ .mp3 / .m4a / .ogg) */
   bgmPlaylist: [
     {
       title: "Đường Hà Phi Đêm Mưa",
       artist: "Tô Giới Pháp · FM 1932",
-      url: "" // VD: "./assets/bgm-1932.mp3"
+      url: "assets/bgm-1932.mp3" // VD: "./assets/bgm-1932.mp3"
     },
     {
       title: "Đèn Vàng Bến Thượng Hải",
       artist: "Dạ Khúc Thu Đông",
-      url: ""
+      url: "assets/bgm-Thu-Dong.mp3"
     }
   ],
 
@@ -36,7 +36,7 @@ const CHAR_CONFIG = {
       pronoun: "hắn",
       role: "32 tuổi · Chồng trên danh nghĩa · Phó Tư lệnh Cảnh bị",
       meta: "Đường thủy & Quân giới · Du học trường quân sự Pháp",
-      img: "",
+      img: "assets/1.png",
       desc: "Hậu duệ thế gia quân chính, thông thạo tiếng Pháp. Thâm trầm, kín kẽ, lịch thiệp mà khó đoán; chu toàn từng chén trà tấm khăn nhưng cánh cổng sắt số 42 suốt hai tháng chưa từng tự mở cho bạn.",
       tags: ["Gỗ tuyết tùng & thuốc lá Anh", "Không đeo kính", "Browning M1906"]
     },
@@ -48,7 +48,7 @@ const CHAR_CONFIG = {
       pronoun: "anh",
       role: "29 tuổi · Bác sĩ Tây y riêng Bùi phủ",
       meta: "Phòng khám số 18 đường Hà Phi · Ủy viên Hội đồng Y khoa Pháp",
-      img: "",
+      img: "assets/2.png",
       desc: "Tuấn nhã, du học y khoa Paris, dùng chuẩn thuật ngữ Tây y và mang đồng hồ quả quýt bạc. Chiều Thứ Năm định kỳ sang bắt mạch, theo dõi huyết áp và đổi đơn thuốc cho Thiếu phu nhân.",
       tags: ["Cồn sát trùng & tuyết tùng", "Đồng hồ quả quýt bạc", "Tây y Paris"]
     },
@@ -60,7 +60,7 @@ const CHAR_CONFIG = {
       pronoun: "y",
       role: "30 tuổi · Đặc phái viên Bộ Tài chính Nam Kinh",
       meta: "Ủy viên Giám sát Tài chính Thượng Hải · Đang giữ hôn ước tại Nam Kinh",
-      img: "",
+      img: "assets/3.png",
       desc: "Phong lưu, am hiểu văn đàn Pháp, nụ cười nhàn nhã ẩn đầy toan tính. Đang trực tiếp kiểm toán ngân hàng Hoa thương nhà ngoại bạn và vừa gửi danh thiếp viền mực đen tới cổng số 42.",
       tags: ["Đàn hương khô", "Gậy gỗ mun đầu ngà", "Nhẫn ngọc bích"]
     },
@@ -72,7 +72,7 @@ const CHAR_CONFIG = {
       pronoun: "gã",
       role: "25 tuổi · Tay súng vùng xám Bến tàu số 4",
       meta: "Thủy Vận Hội · Biệt danh “Bạch Dạ” (Chưa từng gặp ở Turn 1)",
-      img: "",
+      img: "assets/4.png",
       desc: "Kẻ độc hành khét tiếng của vùng ranh giới Thủy Vận Hội, hoang dã và sắc lạnh, sống ngoài luật lệ thượng lưu. Mang sẹo mảnh đuôi chân mày trái và đồng bạc chữ “Dã”. Tại Turn 1 bạn hoàn toàn chưa biết mặt gã.",
       tags: ["Thuốc lá cuốn bến tàu", "Găng da hở ngón", "Đồng bạc chữ “Dã”"]
     },
@@ -84,7 +84,7 @@ const CHAR_CONFIG = {
       pronoun: "cô ta",
       role: "25 tuổi · Đích nữ gia tộc hai xưởng dệt quân nhu họ Phan",
       meta: "Tây học, biết tiếng Pháp · Giao thiệp rộng tại Câu lạc bộ Pháp kiều",
-      img: "",
+      img: "assets/5.png",
       desc: "Đoan trang, lịch thiệp, là người vốn được nhắm cho vị trí Thiếu phu nhân Bùi phủ trước khi cuộc hôn nhân chính trị của bạn diễn ra. Luôn dùng dư luận xã giao và tiệc trà làm vũ khí.",
       tags: ["Hoa nhài & phấn Pháp", "Sườn xám gấm lam tro", "Thân Báo & Pháp kiều"]
     },
@@ -96,7 +96,7 @@ const CHAR_CONFIG = {
       pronoun: "bà ta",
       role: "48 tuổi · Cô ruột Bùi Trầm Chu (Nhị phu nhân)",
       meta: "Biệt viện riêng tại Tô giới Pháp",
-      img: "",
+      img: "assets/6.png",
       desc: "Đại diện tiếng nói trưởng bối nhà họ Bùi, thiên vị nhà họ Phan và đặt nặng thể diện thế gia. Thường lấy phép tắc nhà chồng để soi xét con dâu mới, nhưng rất giữ lễ trước người ngoài.",
       tags: ["Trầm hương nhẹ", "Sườn xám nhung tối màu", "Trâm phỉ thúy"]
     },
@@ -108,7 +108,7 @@ const CHAR_CONFIG = {
       pronoun: "ông Phùng / A Niệm",
       role: "Quản gia (58t) & Nha hoàn riêng (19t)",
       meta: "Nhân sự nòng cốt trong Dương lâu số 42",
-      img: "",
+      img: "assets/7.png",
       desc: "Ông Phùng trung thành tuyệt đối với Bùi Trầm Chu, giữ cổng và máy điện thoại tầng 1. Nha hoàn A Niệm hầu cận riêng cho bạn, lanh lợi và kín miệng.",
       tags: ["Sổ danh thiếp", "Điện thoại tầng 1", "Bánh hạt dẻ nóng"]
     },
@@ -120,7 +120,7 @@ const CHAR_CONFIG = {
       pronoun: "Phó quan Khâu",
       role: "Phó quan quân vụ (31t) · Công chứng viên Bernard & Nhà ngoại [HỌ]",
       meta: "Thân tín Bùi Trầm Chu · Tòa án Đặc khu & Ngân hàng Hoa thương",
-      img: "",
+      img: "assets/8.png",
       desc: "Phó quan Khâu Minh Viễn phụ trách an ninh ngoài vườn và điều tra đường phố cho Bùi Trầm Chu. Gia tộc nhà ngoại tự động đồng bộ theo họ của bạn ở Turn 0 ([HỌ] Vĩnh Khang, Tiêu Thục Trân, [HỌ] Gia Thành).",
       tags: ["Luật Tô giới Pháp", "Câu lạc bộ Pháp kiều", "Ngân hàng Đông Dương"]
     }
@@ -133,7 +133,7 @@ const CHAR_CONFIG = {
       ownerName: "Bùi Trầm Chu",
       title: "Quân Phục Dạ Xám & Măng Tô Đen",
       scent: "Gỗ tuyết tùng khô, thuốc lá Anh & giấy mực",
-      img: "",
+      img: "assets/2.png",
       desc: "Bốt da quân vụ hoặc âu phục ba mảnh tối màu kèm đồng hồ dây da mặt men trắng. Vết chai mỏng bên đốt ngón trỏ phải; găng da đen tháo từng ngón khi bước qua ngưỡng cửa."
     },
     {
@@ -141,7 +141,7 @@ const CHAR_CONFIG = {
       ownerName: "Bùi Trầm Chu",
       title: "Hộp Thuốc Lá Anh & Bật Lửa Đồng Cổ",
       scent: "Luôn dập sạch ngoài phòng ngủ & nhà kính",
-      img: "",
+      img: "assets/3.png",
       desc: "Thuốc lá 1932 không có đầu lọc; hắn hay gõ đầu điếu thuốc một lần xuống nắp hộp thiếc rồi đặt yên lên bàn không hút."
     },
     {
@@ -149,7 +149,7 @@ const CHAR_CONFIG = {
       ownerName: "Trịnh Thanh Hoài",
       title: "Vest Ba Mảnh & Đồng Hồ Quả Quýt Bạc",
       scent: "Cồn sát trùng Paris pha tuyết tùng thanh sạch",
-      img: "",
+      img: "assets/4.png",
       desc: "Cặp da y tế nâu sậm, áo choàng trắng tại phòng khám số 18. Luôn bấm đóng nắp đồng hồ quả quýt bạc gọn gàng ngay sau khi bắt mạch."
     },
     {
@@ -157,7 +157,7 @@ const CHAR_CONFIG = {
       ownerName: "Mạnh Hạc Niên",
       title: "Vest Tuýt Anh & Gậy Batoong Gỗ Mun",
       scent: "Gỗ đàn hương khô",
-      img: "",
+      img: "assets/5.png",
       desc: "Vest xám tro hoặc trường bào lụa sẫm, gậy đầu ngà voi và nhẫn ngọc bích ở ngón cái hay xoay nhẹ khi tính toán thế cờ."
     },
     {
@@ -165,7 +165,7 @@ const CHAR_CONFIG = {
       ownerName: "Lâu Dã",
       title: "Măng Tô Đen & Đồng Bạc Khắc Chữ “Dã”",
       scent: "Thuốc lá cuốn bến tàu & hơi ẩm sông Hoàng Phố",
-      img: "",
+      img: "assets/6.png",
       desc: "Áo cổ cao tối màu, găng da hở ngón và đồng bạc Đại dương khắc vết đao chữ “Dã” lật hai vòng qua đốt tay."
     },
     {
@@ -173,7 +173,7 @@ const CHAR_CONFIG = {
       ownerName: "Phan Vãn Đường & Bùi Tĩnh Lan",
       title: "Sườn Xám Gấm & Ngọc Trai Pháp Kiều",
       scent: "Hoa nhài phấn Pháp (Phan) · Trầm hương (Cô ruột)",
-      img: "",
+      img: "assets/7.png",
       desc: "Sườn xám lam tro hoặc nhung tím than, khăn choàng lông thú trắng cùng chuỗi ngọc trai cổ điển cho những buổi trà chiều và dạ tiệc Chủ Nhật."
     }
   ],
@@ -183,25 +183,25 @@ const CHAR_CONFIG = {
     {
       zone: "[1] Tô Giới Pháp",
       title: "Dương lâu số 42 đường Hà Phi",
-      img: "",
+      img: "assets/8.png",
       desc: "Bùi phủ — nơi bạn đang ở. Hàng rào sắt có hộ vệ thường phục gác 24/7; nổi bật với nhà kính phong lan trắng lắp ống đồng giữ nhiệt bốn mùa và buồng kho nhỏ mở ra cổng phụ."
     },
     {
       zone: "[1] Tô Giới Pháp",
       title: "Phòng khám số 18 & Câu lạc bộ Pháp kiều",
-      img: "",
+      img: "assets/2.png",
       desc: "Phòng khám Tây y của bác sĩ Trịnh Thanh Hoài sát vách Hiệu thuốc Pháp, gần Hiệu sách Bách Hoa và Khách sạn Pháp Đô. Câu lạc bộ Pháp kiều tổ chức Đêm tiệc Từ thiện 20:00 Chủ Nhật 06/11."
     },
     {
       zone: "[2] Tô Giới Công Cộng & Cảng Pháp",
       title: "Ngân hàng Đông Dương (Số 29 Bến Thượng Hải)",
-      img: "",
+      img: "assets/3.png",
       desc: "Hoạt động dưới bảo hộ lãnh sự Pháp — nơi lưu giữ Két sắt tín thác số 19, cạnh tòa soạn Thân Báo, Le Journal de Shanghai và bến tàu khách hãng Messageries Maritimes."
     },
     {
       zone: "[3–4] Hoa Giới & Vùng Xám",
       title: "Ngân hàng Nhà ngoại, Bến tàu số 4 & Doanh trại",
-      img: "",
+      img: "assets/4.png",
       desc: "Hoa giới gồm Ngân hàng Hoa thương nhà ngoại, Văn phòng Kiểm toán Nam Kinh, Xưởng dệt họ Phan và Bến tàu số 4 (Thủy Vận Hội). Ngoài vành đai là Doanh trại Phân khu Cảnh bị Đường thủy."
     }
   ],
