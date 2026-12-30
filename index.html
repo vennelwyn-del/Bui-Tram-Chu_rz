@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
@@ -25,88 +25,148 @@
         var theme = saved || (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("metaThemeColor");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#0d161c" : "#D4E5EF");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0d171f" : "#D4E5EF");
       } catch (e) {}
     })();
   </script>
 </head>
 <body>
-  <!-- Nền ảnh mờ toàn trang -->
+  <!-- ================= NỀN VIDEO & ẢNH DỰ PHÒNG (TRANG CHÍNH) ================= -->
   <div class="page-bg-wrap" aria-hidden="true">
-    <img id="pageBgImg" alt="" />
+    <video
+      id="pageBgVideo"
+      class="bg-media-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      webkit-playsinline
+      preload="auto"
+    ></video>
+    <img id="pageBgImg" class="bg-media-img" alt="" />
     <div class="page-bg-veil"></div>
+    <div class="ink-grain-layer"></div>
   </div>
 
-  <!-- ================= GATE INTRO (KIỂU LĂNG MẠC / CHU THỪA LỤC) ================= -->
-  <section class="gate-overlay" id="gateOverlay" aria-label="Cổng vào hồ sơ">
-    <div class="gate-topbar">
-      <a class="pill-btn" id="gateMainSite" href="#" target="_blank" rel="noopener noreferrer">≺✦ Website chính</a>
-      <button type="button" class="pill-btn" id="gateThemeBtn" aria-label="Đổi chế độ Sáng hoặc Tối">☾ Chế độ Tối</button>
+  <!-- ================= CỔNG NHẬP (GATE INTRO CÓ VIDEO NỀN RIÊNG) ================= -->
+  <section class="gate-overlay" id="gateOverlay" aria-label="Cổng mở hồ sơ">
+    <div class="gate-bg-wrap" aria-hidden="true">
+      <video
+        id="gateBgVideo"
+        class="bg-media-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+      ></video>
+      <img id="gateBgImg" class="bg-media-img" alt="" />
+      <div class="gate-bg-veil"></div>
     </div>
 
-    <div class="gate-card frosted-panel">
-      <div class="gate-seal-row">
-        <span class="hanzi-seal">护城霜秋</span>
-        <span class="dot-sep">·</span>
-        <span>THƯỢNG HẢI · 03/11/1932</span>
+    <div class="gate-topbar">
+      <a class="deco-btn" id="gateMainSite" href="#" target="_blank" rel="noopener noreferrer">≺ Trang Tổng Hợp</a>
+      <div class="gate-top-actions">
+        <button type="button" class="deco-btn" id="gateVideoBtn" title="Bật hoặc tạm dừng cảnh nền động">Cảnh động</button>
+        <button type="button" class="deco-btn" id="gateThemeBtn" aria-label="Chuyển sắc độ Sáng hoặc Tối">Dạ sắc</button>
+      </div>
+    </div>
+
+    <div class="gate-stage">
+      <!-- Câu đối dọc trái (chỉ hiện màn rộng) -->
+      <div class="vertical-couplet left" aria-hidden="true">
+        <span>霞飞路深锁秋雨</span>
       </div>
 
-      <div class="gate-portrait-frame">
-        <img id="gateImg" alt="Bùi Trầm Chu" />
-        <div class="portrait-fallback" id="gateFallback">
-          <span class="hanzi-big">裴</span>
-          <small>Dương lâu số 42 · Đường Hà Phi</small>
+      <article class="gate-card deco-frame">
+        <div class="gate-seal-line">
+          <span class="vermilion-seal">护城</span>
+          <span class="meta-divider"></span>
+          <span>THƯỢNG HẢI · DÂN QUỐC NĂM THỨ XXI</span>
+          <span class="meta-divider"></span>
+          <span>03 / 11 / 1932</span>
         </div>
+
+        <div class="gate-portrait-wrap">
+          <div class="gate-portrait-frame">
+            <img id="gateImg" alt="Bùi Trầm Chu" />
+            <div class="portrait-fallback" id="gateFallback">
+              <span class="hanzi-big">裴</span>
+              <small>Số 42 đường Hà Phi</small>
+            </div>
+          </div>
+          <span class="portrait-caption-tag">裴沉舟 · 甲等档案</span>
+        </div>
+
+        <p class="gate-kicker">TÔ GIỚI PHÁP · HÔN NHÂN CHÍNH TRỊ · KHỞI HỒ SƠ</p>
+        <h1 class="gate-title">Hộ Thành Sương Thu</h1>
+        <p class="gate-subtitle">Bùi Trầm Chu &amp; Cờ Tàn Tô Giới</p>
+
+        <blockquote class="gate-quote">
+          “Đất đường Hà Phi kín gió. Nhưng chỉ cần bước qua cánh cổng sắt, mùa thu năm Dân Quốc thứ hai mươi mốt chẳng hề yên ả.”
+        </blockquote>
+
+        <div class="gate-actions">
+          <button type="button" class="primary-btn" id="btnEnterMusic">Khai Hồ Sơ · Kèm Nhạc Nền</button>
+          <button type="button" class="secondary-btn" id="btnEnterSilent">Khai Hồ Sơ · Tĩnh Mặc</button>
+        </div>
+      </article>
+
+      <!-- Câu đối dọc phải -->
+      <div class="vertical-couplet right" aria-hidden="true">
+        <span>白兰阁冷度霜晨</span>
       </div>
+    </div>
 
-      <p class="gate-kicker">TÔ GIỚI PHÁP · HÔN NHÂN CHÍNH TRỊ · 4 NAM CHÍNH</p>
-      <h1 class="gate-title">Hộ Thành Sương Thu</h1>
-      <p class="gate-subtitle">Bùi Trầm Chu &amp; Cờ Tàn Tô Giới (1932)</p>
-
-      <blockquote class="gate-quote">
-        “Đất đường Hà Phi kín gió. Nhưng chỉ cần bước qua cánh cổng sắt, mùa thu năm Dân Quốc thứ hai mươi mốt chẳng hề yên ả.”
-      </blockquote>
-
-      <div class="gate-actions">
-        <button type="button" class="primary-btn" id="btnEnterMusic">✦ Mở Hồ Sơ &amp; Phát Nhạc</button>
-        <button type="button" class="secondary-btn" id="btnEnterSilent">✧ Vào Trang Không Bật Nhạc</button>
-      </div>
+    <div class="gate-foot-note">
+      <span>月白 #D4E5EF</span>
+      <span>·</span>
+      <span>星朗 #BCD4E7</span>
+      <span>·</span>
+      <span>东方既白 #8BA3B1</span>
+      <span>·</span>
+      <span>太师青 #547689</span>
     </div>
   </section>
 
-  <!-- ================= HEADER & THANH TAB CHUYỂN TRANG ================= -->
+  <!-- ================= THANH ĐIỀU HƯỚNG & HEADER DÂN QUỐC ================= -->
   <header class="site-header" id="siteHeader">
     <div class="header-top">
       <div class="header-left">
-        <a class="icon-pill" id="mainSiteTop" href="#" target="_blank" rel="noopener noreferrer" title="Về Website chính">≺✦ <span class="hide-xs">Website chính</span></a>
-        <button type="button" class="icon-pill" id="btnReopenGate" title="Mở lại Gate Intro">⌖ <span class="hide-xs">Gate</span></button>
+        <a class="nav-pill" id="mainSiteTop" href="#" target="_blank" rel="noopener noreferrer" title="Về Trang Tổng Hợp">≺ <span class="hide-xs">Trang Tổng Hợp</span></a>
+        <button type="button" class="nav-pill" id="btnReopenGate" title="Trở lại cổng mở hồ sơ">Cổng vào</button>
       </div>
 
       <div class="header-brand">
-        <span class="brand-hanzi">护城霜秋</span>
-        <span class="brand-name">Hộ Thành Sương Thu · 1932</span>
+        <span class="vermilion-seal compact">护城</span>
+        <div class="brand-text">
+          <span class="brand-name">Hộ Thành Sương Thu</span>
+          <span class="brand-sub">民国二十一年 · 上海法租界</span>
+        </div>
       </div>
 
       <div class="header-right">
+        <button type="button" class="nav-pill hide-xs" id="btnVideoToggle" title="Tạm dừng hoặc phát video nền">Cảnh nền</button>
+
         <div class="radio-anchor">
-          <button type="button" class="icon-pill radio-toggle-btn" id="btnRadioToggle" aria-expanded="false">
+          <button type="button" class="nav-pill radio-toggle-btn" id="btnRadioToggle" aria-expanded="false">
             <span class="radio-dot" id="radioDot"></span>
-            <span id="radioBtnLabel">♪ Radio ▾</span>
+            <span id="radioBtnLabel">Đài FM</span>
           </button>
 
-          <!-- Bảng Radio FM nổi -->
-          <div class="radio-popover frosted-panel" id="radioPopover" hidden>
+          <div class="radio-popover deco-frame" id="radioPopover" hidden>
             <div class="radio-pop-head">
               <div>
-                <p class="radio-station">✦ ĐÀI TÔ GIỚI PHÁP · FM 1932</p>
+                <p class="radio-station">ĐÀI PHÁT THANH TÔ GIỚI PHÁP · 1932</p>
                 <strong id="radioTrackTitle">Đường Hà Phi Đêm Mưa</strong>
               </div>
-              <button type="button" class="close-mini" id="btnCloseRadio" aria-label="Đóng bảng Radio">✕</button>
+              <button type="button" class="close-mini" id="btnCloseRadio" aria-label="Đóng bảng phát thanh">×</button>
             </div>
-            <p class="radio-sub" id="radioTrackArtist">Âm thanh nền · Chỉnh link tại js/config.js</p>
+            <p class="radio-sub" id="radioTrackArtist">Cấu hình tệp âm thanh tại js/config.js</p>
 
             <div class="radio-progress-wrap">
-              <input type="range" id="radioSeek" min="0" max="100" value="0" aria-label="Thanh tiến trình nhạc nền" />
+              <input type="range" id="radioSeek" min="0" max="100" value="0" aria-label="Thanh tiến trình âm thanh" />
               <div class="radio-time">
                 <span id="radioCurrent">0:00</span>
                 <span id="radioDuration">0:00</span>
@@ -114,224 +174,227 @@
             </div>
 
             <div class="radio-controls">
-              <button type="button" class="ctrl-btn" id="btnPrevTrack" aria-label="Bài trước">◁</button>
+              <button type="button" class="ctrl-btn" id="btnPrevTrack" aria-label="Khúc trước">‹</button>
               <button type="button" class="ctrl-btn play-main" id="btnPlayPauseBgm" aria-label="Phát hoặc tạm dừng">▶</button>
-              <button type="button" class="ctrl-btn" id="btnNextTrack" aria-label="Bài sau">▷</button>
-              <button type="button" class="ctrl-btn" id="btnLoopBgm" title="Lặp lại" aria-pressed="true">∞</button>
+              <button type="button" class="ctrl-btn" id="btnNextTrack" aria-label="Khúc sau">›</button>
+              <button type="button" class="ctrl-btn" id="btnLoopBgm" title="Lặp lại liên tục" aria-pressed="true">∞</button>
             </div>
           </div>
         </div>
 
-        <button type="button" class="icon-pill" id="btnTheme" aria-label="Chuyển chế độ Sáng hoặc Tối">☾</button>
-        <button type="button" class="icon-pill mobile-only" id="btnDrawerOpen" aria-label="Mở thực đơn điều hướng">≡</button>
+        <button type="button" class="nav-pill" id="btnTheme" aria-label="Đổi sắc độ Sáng hoặc Tối">Dạ sắc</button>
+        <button type="button" class="nav-pill mobile-only" id="btnDrawerOpen" aria-label="Mở mục lục">Mục lục</button>
       </div>
     </div>
 
-    <!-- THANH TAB CHÍNH (Ấn đâu chuyển tới đó) -->
-    <nav class="tab-rail" aria-label="Điều hướng hồ sơ">
-      <button type="button" class="tab-btn active" data-tab="tab-overview">壹 · Tổng Quan</button>
-      <button type="button" class="tab-btn" data-tab="tab-handbook">贰 · Cẩm Nang &amp; Thuật Ngữ</button>
-      <button type="button" class="tab-btn" data-tab="tab-cast">叁 · Nhân Vật</button>
-      <button type="button" class="tab-btn" data-tab="tab-wardrobe">肆 · Diện Mạo</button>
-      <button type="button" class="tab-btn" data-tab="tab-locations">伍 · Địa Bàn 1932</button>
-      <button type="button" class="tab-btn" data-tab="tab-board">陆 · Sơ Đồ Dây</button>
-      <button type="button" class="tab-btn" data-tab="tab-voice">柒 · Voice &amp; Thoại</button>
-      <button type="button" class="tab-btn" data-tab="tab-guide">捌 · Lệnh &amp; Hồ Sơ</button>
+    <nav class="tab-rail" aria-label="Mục lục hồ sơ">
+      <button type="button" class="tab-btn active" data-tab="tab-overview"><em>壹</em>Tổng Quan</button>
+      <button type="button" class="tab-btn" data-tab="tab-handbook"><em>贰</em>Cẩm Nang &amp; Thuật Ngữ</button>
+      <button type="button" class="tab-btn" data-tab="tab-cast"><em>叁</em>Hồ Sơ Nhân Vật</button>
+      <button type="button" class="tab-btn" data-tab="tab-wardrobe"><em>肆</em>Phục Trang &amp; Hương Khí</button>
+      <button type="button" class="tab-btn" data-tab="tab-locations"><em>伍</em>Địa Bàn Tam Giới</button>
+      <button type="button" class="tab-btn" data-tab="tab-board"><em>陆</em>Đồ Biểu Liên Kết</button>
+      <button type="button" class="tab-btn" data-tab="tab-voice"><em>柒</em>Khẩu Khí &amp; Âm Lục</button>
+      <button type="button" class="tab-btn" data-tab="tab-guide"><em>捌</em>Lệnh &amp; Danh Tịch</button>
     </nav>
   </header>
 
-  <!-- ================= MENU NGĂN KÉO DI ĐỘNG ================= -->
+  <!-- ================= NGĂN KÉO MỤC LỤC (DI ĐỘNG) ================= -->
   <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
-    <div class="drawer-sheet frosted-panel">
+    <div class="drawer-sheet deco-frame">
       <div class="drawer-head">
-        <span>✦ 护城霜秋 · Thượng Hải 1932</span>
-        <button type="button" class="close-mini" id="btnDrawerClose" aria-label="Đóng menu">✕</button>
+        <span><span class="vermilion-seal compact">护城</span> Thượng Hải 1932</span>
+        <button type="button" class="close-mini" id="btnDrawerClose" aria-label="Đóng mục lục">×</button>
       </div>
       <div class="drawer-links" id="drawerLinks">
-        <button type="button" class="drawer-tab-btn active" data-tab="tab-overview">壹 · Tổng quan &amp; Bùi Trầm Chu</button>
+        <button type="button" class="drawer-tab-btn active" data-tab="tab-overview">壹 · Tổng Quan &amp; Bùi Trầm Chu</button>
         <button type="button" class="drawer-tab-btn" data-tab="tab-handbook">贰 · Cẩm Nang, Thuật Ngữ &amp; Tiền Tệ</button>
-        <button type="button" class="drawer-tab-btn" data-tab="tab-cast">叁 · 4 Nam chính &amp; Đối trọng</button>
-        <button type="button" class="drawer-tab-btn" data-tab="tab-wardrobe">肆 · Diện mạo, Đồ vật &amp; Mùi hương</button>
-        <button type="button" class="drawer-tab-btn" data-tab="tab-locations">伍 · Địa bàn &amp; Dương lâu số 42</button>
-        <button type="button" class="drawer-tab-btn" data-tab="tab-board">陆 · Sơ đồ nối dây quan hệ</button>
-        <button type="button" class="drawer-tab-btn" data-tab="tab-voice">柒 · Voice &amp; Khẩu khí nhân vật</button>
-        <button type="button" class="drawer-tab-btn" data-tab="tab-guide">捌 · Bộ lệnh &amp; Hồ sơ Turn 0</button>
+        <button type="button" class="drawer-tab-btn" data-tab="tab-cast">叁 · Hồ Sơ Nhân Vật &amp; Đối Trọng</button>
+        <button type="button" class="drawer-tab-btn" data-tab="tab-wardrobe">肆 · Phục Trang, Tín Vật &amp; Hương Khí</button>
+        <button type="button" class="drawer-tab-btn" data-tab="tab-locations">伍 · Địa Bàn Tam Giới &amp; Số 42</button>
+        <button type="button" class="drawer-tab-btn" data-tab="tab-board">陆 · Đồ Biểu Liên Kết Bề Mặt</button>
+        <button type="button" class="drawer-tab-btn" data-tab="tab-voice">柒 · Khẩu Khí &amp; Kho Âm Lục</button>
+        <button type="button" class="drawer-tab-btn" data-tab="tab-guide">捌 · Bộ Lệnh &amp; Hồ Sơ Danh Tịch</button>
       </div>
       <div class="drawer-foot">
-        <a class="primary-btn full-width" id="drawerPlayLink" href="#" target="_blank" rel="noopener noreferrer">✦ Mở Google AI Studio ↗</a>
+        <a class="primary-btn full-width" id="drawerPlayLink" href="#" target="_blank" rel="noopener noreferrer">Khởi Chạy Google AI Studio ↗</a>
       </div>
     </div>
   </aside>
 
-  <!-- ================= NỘI DUNG CHÍNH THEO TỪNG TAB ================= -->
+  <!-- ================= NỘI DUNG TỪNG PHẦN ================= -->
   <main class="main-wrap">
 
-    <!-- ========== TAB 1: TỔNG QUAN & BỐI CẢNH ========== -->
+    <!-- ========== TAB 1: TỔNG QUAN ========== -->
     <section class="tab-panel active" id="tab-overview" aria-labelledby="overviewHeading">
-      <div class="hero-grid frosted-panel">
+      <div class="hero-grid deco-frame">
         <div class="block-bg-layer"></div>
         <div class="hero-info">
           <div class="eyebrow-badges">
-            <span class="badge-pill">DÂN QUỐC 1932</span>
-            <span class="badge-pill">BG · 4 NAM CHÍNH MỞ</span>
-            <span class="badge-pill">EXTREME SLOWBURN</span>
+            <span class="badge-tag">DÂN QUỐC 1932</span>
+            <span class="badge-tag">TỔNG TUYẾN BG MỞ</span>
+            <span class="badge-tag">DIỄN TIẾN CHẬM · THỰC LỰC</span>
           </div>
 
           <h2 class="hero-title" id="overviewHeading">Bùi Trầm Chu</h2>
-          <p class="hero-hanzi">· 裴沉舟 · Phó Tư Lệnh Phân Khu Cảnh Bị Đường Thủy &amp; Quân Giới ·</p>
+          <p class="hero-hanzi">裴沉舟 · Phó Tư lệnh Phân khu Cảnh bị Đường thủy &amp; Quân giới</p>
 
           <p class="hero-lead">
-            Cuối thu năm Dân Quốc thứ 21 (03/11/1932), cuộc hôn nhân chính trị đưa tiểu thư nhà ngân hàng Hoa thương vào sau cánh cổng sắt Dương lâu số 42 đường Hà Phi.
-            Trên danh nghĩa là <strong>Thiếu phu nhân Bùi phủ</strong> với nhà kính phong lan trắng giữ nhiệt bốn mùa; đằng sau lớp nhung êm là thế cờ kín kẽ giữa Tô giới Pháp, kiểm toán Nam Kinh và vùng xám Bến tàu số 4.
+            Cuối thu năm Dân Quốc thứ hai mươi mốt (03/11/1932), cuộc hôn nhân chính trị đưa tiểu thư gia tộc chủ ngân hàng Hoa thương vào sau cánh cổng sắt Dương lâu số 42 đường Hà Phi.
+            Trên danh nghĩa là <strong>Thiếu phu nhân Bùi phủ</strong> giữa nhà kính phong lan trắng giữ nhiệt bốn mùa; phía sau lớp nhung lặng lẽ là thế giằng co giữa Tô giới Pháp, đoàn kiểm toán Nam Kinh và vùng xám Bến tàu số 4.
           </p>
 
           <div class="stat-strip">
             <div class="stat-cell">
-              <span class="stat-label">Trung tâm tuyến hôn nhân</span>
+              <span class="stat-label">Trục hôn nhân chính trị</span>
               <strong>Bùi Trầm Chu · 32 tuổi</strong>
             </div>
             <div class="stat-cell">
-              <span class="stat-label">Mốc mở màn</span>
+              <span class="stat-label">Thời điểm khởi hồ sơ</span>
               <strong>16:40 · Thứ Năm 03/11/1932</strong>
             </div>
             <div class="stat-cell">
-              <span class="stat-label">Di sản của bạn</span>
+              <span class="stat-label">Quyền thừa kế độc lập</span>
               <strong>Két sắt số 19 · Ngân hàng Đông Dương</strong>
             </div>
           </div>
 
           <div class="palette-row">
-            <span class="palette-label">Bảng màu Thủy Mặc Sương Thu:</span>
+            <span class="palette-label">Sắc độ tư liệu (Thủy mặc sương thu):</span>
             <div class="swatches">
-              <span class="swatch-chip" title="Nguyệt Bạch #D4E5EF"><i style="background:#D4E5EF"></i>月白 #D4E5EF</span>
-              <span class="swatch-chip" title="Tinh Lãng #BCD4E7"><i style="background:#BCD4E7"></i>星朗 #BCD4E7</span>
-              <span class="swatch-chip" title="Đông Phương Ký Bạch #8BA3B1"><i style="background:#8BA3B1"></i>东方既白 #8BA3B1</span>
-              <span class="swatch-chip" title="Thái Sư Thanh #547689"><i style="background:#547689"></i>太师青 #547689</span>
+              <span class="swatch-chip"><i style="background:#D4E5EF"></i>月白 #D4E5EF</span>
+              <span class="swatch-chip"><i style="background:#BCD4E7"></i>星朗 #BCD4E7</span>
+              <span class="swatch-chip"><i style="background:#8BA3B1"></i>东方既白 #8BA3B1</span>
+              <span class="swatch-chip"><i style="background:#547689"></i>太师青 #547689</span>
             </div>
           </div>
 
           <div class="hero-cta-row">
-            <a class="primary-btn" id="playLink" href="#" target="_blank" rel="noopener noreferrer">✦ Mở Google AI Studio ↗</a>
-            <button type="button" class="secondary-btn jump-tab-btn" data-jump="tab-handbook">📖 Đọc Cẩm Nang &amp; Thuật Ngữ</button>
-            <button type="button" class="ghost-btn jump-tab-btn" data-jump="tab-guide">✎ Điền Hồ Sơ Turn 0</button>
+            <a class="primary-btn" id="playLink" href="#" target="_blank" rel="noopener noreferrer">Khởi Chạy Google AI Studio ↗</a>
+            <button type="button" class="secondary-btn jump-tab-btn" data-jump="tab-handbook">Đọc Cẩm Nang &amp; Thuật Ngữ</button>
+            <button type="button" class="ghost-btn jump-tab-btn" data-jump="tab-guide">Lập Hồ Sơ Danh Tịch</button>
           </div>
         </div>
 
         <div class="hero-visual">
-          <figure class="polaroid-frame" id="heroPhotoBtn" title="Nhấn để phóng to ảnh">
+          <figure class="portrait-plate" id="heroPhotoBtn" title="Nhấn để xem toàn khung ảnh">
+            <div class="plate-corner tl"></div>
+            <div class="plate-corner br"></div>
             <img id="charImg" alt="Chân dung Bùi Trầm Chu" />
             <div class="portrait-fallback" id="portraitFallback">
               <span class="hanzi-big">裴沉舟</span>
-              <small>Thêm link ảnh tại js/config.js</small>
+              <small>Dán liên kết chân dung tại js/config.js</small>
             </div>
-            <figcaption class="polaroid-cap">
+            <figcaption class="portrait-cap">
               <div>
-                <strong>Số 42 đường Hà Phi</strong>
+                <strong>Dương lâu số 42 đường Hà Phi</strong>
                 <span>Nhà kính phong lan trắng · Tô giới Pháp</span>
               </div>
-              <span class="zoom-hint">⤢</span>
+              <span class="zoom-hint">Phóng đại</span>
             </figcaption>
           </figure>
 
-          <div class="mini-card frosted-sub">
+          <div class="mini-card">
             <div class="mini-card-head">
-              <span id="miniTrackName">Đường Hà Phi Đêm Mưa</span>
-              <button type="button" class="mini-play-btn" id="btnMiniBgm" aria-label="Bật hoặc tắt nhạc nền">▶</button>
+              <div>
+                <span class="mini-kicker">ÂM NỀN ĐÀI TÔ GIỚI</span>
+                <strong id="miniTrackName">Đường Hà Phi Đêm Mưa</strong>
+              </div>
+              <button type="button" class="mini-play-btn" id="btnMiniBgm" aria-label="Phát hoặc tạm dừng âm nền">▶</button>
             </div>
-            <small>Nhạc nền không khí Thượng Hải 1932</small>
             <div class="mini-links">
-              <a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">ᝰ.ᐟ Nguồn ảnh</a>
-              <button type="button" class="text-link jump-tab-btn" data-jump="tab-voice">♪ Nghe Voice mẫu</button>
+              <a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">Nguồn tư liệu ảnh</a>
+              <button type="button" class="text-link jump-tab-btn" data-jump="tab-voice">Nghe Kho Âm Lục ›</button>
             </div>
           </div>
         </div>
       </div>
 
       <div class="two-col-grid">
-        <article class="content-card frosted-panel">
+        <article class="content-card deco-frame">
           <div class="block-bg-layer"></div>
           <div class="section-head">
-            <span class="section-num">壹 · 档案</span>
+            <span class="section-num">壹 · TIỀN TRUYỆN · 档案</span>
             <h3>Bối Cảnh Thượng Hải (Tháng 11/1932)</h3>
           </div>
           <div class="prose-box">
             <p>
-              Sau thỏa thuận đình chiến hồi tháng Năm năm 1932, tiếng súng vùng ven tạm lắng, nhường chỗ cho một thứ yên bình ngột ngạt. Bạc trắng từ khắp nơi đổ về Tô giới Pháp trú ẩn, thắp sáng những chùm đèn pha lê tại Câu lạc bộ Pháp kiều và nối dài hàng xe hơi dọc hàng ngô đồng đường Hà Phi.
+              Sau thỏa thuận đình chiến hồi tháng Năm năm 1932, tiếng súng vùng ven tạm lắng, nhường chỗ cho một thứ yên bình quái dị. Hàng triệu đồng bạc từ khắp nơi đổ dồn về Tô giới Pháp trú ẩn, thắp sáng những chùm đèn pha lê tại Câu lạc bộ Pháp kiều và nối dài hàng xe hơi dọc hàng ngô đồng đường Hà Phi.
             </p>
             <p>
-              Trái ngược với vẻ phồn hoa ấy, bên ngoài Hoa giới là cơn khát đồng bạc Đại dương và những đợt kiểm toán gắt gao từ Bộ Tài chính Nam Kinh. Hai tháng trước, khi ngân hàng gia tộc của bạn đứng trước bờ vực đình chỉ thanh toán, cuộc hôn nhân với <strong>Bùi Trầm Chu</strong> đã đổi lấy tờ giấy bảo lãnh tín dụng kịp thời.
+              Bên ngoài ranh giới Tô giới sang đất Hoa giới, cơn khủng hoảng thanh khoản đồng bạc Đại dương và mũi dùi kiểm toán từ Bộ Tài chính Nam Kinh đang bóp nghẹt giới ngân hàng bản địa. Hai tháng trước, khi nhà băng gia tộc bạn đứng trước bờ vực đình chỉ thanh toán, một cuộc hôn nhân chính trị đã được chốt lặng lẽ với <strong>Bùi Trầm Chu</strong> để đổi lấy tờ giấy bảo lãnh tín dụng.
             </p>
             <p>
-              Hai tháng làm dâu trôi qua êm ả đến nghẹt thở. Trong khuôn viên số 42, nhà kính phong lan trắng giữ ấm quanh năm, thuốc men bữa ăn đủ đầy, nhưng bạn chưa từng tự ý bước qua cổng sắt mà thiếu hộ vệ hay cái gật đầu của hắn. Thứ tài sản duy nhất thuộc về riêng bạn lúc này là quyền thừa kế <strong>Két sắt tín thác số 19 tại Ngân hàng Đông Dương</strong> — song ngoài chiếc chìa khóa đồng nhỏ của mẹ, bạn vẫn chưa có đủ chứng từ đối chiếu để mở két.
+              Hai tháng làm dâu trôi qua êm ả đến nghẹt thở. Trong khuôn viên số 42, nhà kính phong lan trắng giữ nhiệt bốn mùa, bữa ăn thuốc men chu toàn, nhưng sau bức tường rào sắt có hộ vệ gác suốt ngày đêm ấy, bạn chưa từng được tự ý bước ra đường Hà Phi khi thiếu người đi kèm. Di sản duy nhất thuộc về riêng bạn lúc này là quyền thừa kế <strong>Két sắt tín thác số 19 tại Ngân hàng Đông Dương</strong> — song ngoài chiếc chìa khóa đồng nhỏ của mẹ, bạn vẫn chưa có đủ chứng từ đối chiếu để mở két.
             </p>
           </div>
         </article>
 
-        <article class="content-card frosted-panel">
+        <article class="content-card deco-frame">
           <div class="block-bg-layer"></div>
           <div class="section-head">
-            <span class="section-num">律 · 规则</span>
-            <h3>Tổng Quan Nhịp Chơi &amp; Lưu Ý Turn 1</h3>
+            <span class="section-num">律 · PHÁP LỆ · 规则</span>
+            <h3>Nguyên Tắc Vận Hành &amp; Giới Hạn Nhập Vai</h3>
           </div>
           <ul class="rule-list">
             <li>
-              <strong>Tuyến tình cảm BG mở hoàn toàn:</strong>
-              <span>Bạn có thể làm tan băng cuộc hôn nhân với Bùi Trầm Chu, rẽ sang Trịnh Thanh Hoài, đối đầu rồi vướng mắc cùng Mạnh Hạc Niên, nắm dây xích của Lâu Dã, hoặc đi một mình vì quyền lực.</span>
+              <strong>Tuyến tình cảm mở hoàn toàn (BG):</strong>
+              <span>Bạn có thể làm tan băng cuộc hôn nhân với Bùi Trầm Chu, rẽ sang Trịnh Thanh Hoài, đối đầu rồi vướng mắc cùng Mạnh Hạc Niên, nắm dây xích của Lâu Dã, cân nhiều sợi dây nguy hiểm, hoặc đứng độc lập.</span>
             </li>
             <li>
-              <strong>Không tình yêu miễn phí (Value-Over-Sentiment):</strong>
-              <span>Ở Turn 1, mọi nhân vật đều nhìn bạn bằng lăng kính thực dụng. Nước mắt hay nũng nịu không đổi được nhượng bộ; chỉ trí tuệ, luật Tô giới Pháp, chứng từ và bản lĩnh mới làm đổi cục diện.</span>
+              <strong>Trọng thực lực, không nhượng bộ miễn phí:</strong>
+              <span>Ở lượt mở màn, mọi nhân vật đều nhìn bạn qua lăng kính lợi ích thực tế. Nước mắt, nhan sắc hay lời nũng nịu không đổi được nhượng bộ; chỉ trí tuệ, chứng từ và luật Tô giới Pháp mới xoay chuyển thế cờ.</span>
             </li>
             <li>
-              <strong>Góc nhìn mở khóa muộn &amp; Sinh tử:</strong>
-              <span>Giai đoạn đầu khóa 100% Ống kính Máy quay để giữ độ căng điệp chiến. Mọi hiểm nguy chí mạng đều báo trước tối thiểu 1 lượt bằng tín hiệu giác quan để bạn kịp xoay xở.</span>
+              <strong>Ống kính hai chế độ mở khóa muộn:</strong>
+              <span>Giai đoạn đầu và mọi cảnh đông người giữ chặt góc nhìn máy quay khách quan nhằm bảo toàn độ bí ẩn điệp chiến. Mọi hiểm nguy chí mạng đều có tín hiệu giác quan báo trước tối thiểu một lượt.</span>
             </li>
             <li>
-              <strong>Lưu ý mức biết tin ở Turn 1:</strong>
-              <span>Khi bắt đầu, nhân vật của bạn chỉ nắm tình hình trong Bùi phủ và tin nhà ngoại — chưa từng gặp mặt hay biết danh tính tay súng Lâu Dã tại Bến tàu số 4.</span>
+              <strong>Phạm vi tri thức ở lượt mở màn (Turn 1):</strong>
+              <span>Nhân vật của bạn chỉ nắm tình hình trong Bùi phủ và tin nhà ngoại — chưa từng gặp mặt hay biết danh tính tay súng Lâu Dã tại Bến tàu số 4.</span>
             </li>
           </ul>
         </article>
       </div>
     </section>
 
-    <!-- ========== TAB 2: CẨM NANG NGƯỜI CHƠI & THUẬT NGỮ 1932 ========== -->
+    <!-- ========== TAB 2: CẨM NANG & THUẬT NGỮ ========== -->
     <section class="tab-panel" id="tab-handbook" aria-labelledby="handbookHeading">
-      <div class="panel-banner frosted-panel">
+      <div class="panel-banner deco-frame">
         <div class="section-head">
           <span class="section-num">贰 · 指南 · CẨM NANG NGƯỜI CHƠI</span>
-          <h2 id="handbookHeading">Cẩm Nang &amp; Từ Điển Thuật Ngữ Thượng Hải (1932)</h2>
+          <h2 id="handbookHeading">Cẩm Nang &amp; Từ Điển Thượng Hải (Tháng 11/1932)</h2>
         </div>
         <blockquote class="handbook-quote">
           “Đất đường Hà Phi kín gió. Nhưng chỉ cần bước qua cánh cổng sắt, mùa thu năm Dân Quốc thứ hai mươi mốt chẳng hề yên ả.”
         </blockquote>
         <p class="panel-desc">
-          <strong>Thời điểm khởi đầu:</strong> <code>16:40</code> — Chiều mưa cuối thu <strong>Thứ Năm, ngày 03/11/1932</strong> (Trung Hoa Dân Quốc năm thứ 21). Khí hậu đầu đông ẩm lạnh (<code>9–16°C</code>), hay có mưa bụi và sương sông Hoàng Phố; trời tối sớm khoảng <code>17:10</code>, đèn đường vàng dọc đường Hà Phi bật sáng lúc <code>17:00</code>.
+          <strong>Mốc khởi đầu:</strong> <code>16:40</code> — Chiều mưa cuối thu <strong>Thứ Năm, ngày 03/11/1932</strong> (Trung Hoa Dân Quốc năm thứ 21). Khí hậu đầu đông ẩm lạnh (<code>9–16°C</code>), mưa bụi và sương sông Hoàng Phố; trời tối sớm khoảng <code>17:10</code>, đèn đường vàng dọc đường Hà Phi bật sáng lúc <code>17:00</code>.
         </p>
       </div>
 
-      <article class="content-card frosted-panel">
+      <article class="content-card deco-frame">
         <div class="section-head">
-          <span class="section-num">I · THẾ KIỀNG 3 CHÂN PHÁP LÝ</span>
-          <h3>Ba Vùng Tài Phán Chồng Chéo (Cực Quan Trọng Khi Đấu Trí)</h3>
+          <span class="section-num">I · THẾ KIỀNG BA CHÂN PHÁP LÝ</span>
+          <h3>Ba Vùng Tài Phán Chồng Chéo</h3>
         </div>
-        <p class="panel-desc">Ở Thượng Hải năm 1932, <strong>không ai là ông trùm vô địch</strong> — mọi thế lực đều bị trói bởi ranh giới quyền tài phán.</p>
+        <p class="panel-desc">Tại Thượng Hải năm 1932, không thế lực nào nắm trọn quyền sinh sát — mọi hành động đều bị giới hạn bởi ranh giới tài phán.</p>
 
         <div class="legal-pillars-grid">
           <div class="pillar-card">
-            <span class="voice-tag">VÙNG 1 · ĐƯỜNG HÀ PHI</span>
+            <span class="voice-tag">KHU VỰC I · ĐƯỜNG HÀ PHI</span>
             <h4>Tô Giới Pháp</h4>
             <p class="pillar-sub">Đường Hà Phi · Bệnh viện Quảng Từ · Câu lạc bộ Pháp kiều · Tòa án Đặc khu Đệ Nhị</p>
             <ul>
               <li>Do <strong>Tổng Lãnh sự Pháp</strong> và <strong>Tuần bổ phòng Pháp</strong> quản lý.</li>
               <li>Quân cảnh Hoa giới lẫn Đặc phái viên Nam Kinh <strong>không được mang vũ khí vào bắt người hay khám nhà</strong> nếu thiếu lệnh dẫn độ hoặc Công chứng viên Pháp đi cùng.</li>
-              <li>Đội gác 24/24 tại Dương lâu số 42 là <strong>hộ vệ tư nhân mặc thường phục</strong> có giấy phép súng ngắn tự vệ trong khuôn viên hàng rào sắt.</li>
+              <li>Đội gác ngày đêm tại Dương lâu số 42 là <strong>hộ vệ tư nhân mặc thường phục</strong> có giấy phép súng ngắn tự vệ trong khuôn viên hàng rào sắt.</li>
             </ul>
           </div>
 
           <div class="pillar-card">
-            <span class="voice-tag">VÙNG 2 · BẾN THƯỢNG HẢI</span>
+            <span class="voice-tag">KHU VỰC II · BẾN THƯỢNG HẢI</span>
             <h4>Tô Giới Công Cộng &amp; Cảng Pháp</h4>
             <p class="pillar-sub">Số 29 Bến Thượng Hải · Ngân hàng Đông Dương · Thân Báo &amp; Le Journal de Shanghai</p>
             <ul>
@@ -341,22 +404,22 @@
           </div>
 
           <div class="pillar-card">
-            <span class="voice-tag">VÙNG 3 · HOA GIỚI &amp; BẾN TÀU</span>
+            <span class="voice-tag">KHU VỰC III · HOA GIỚI &amp; BẾN TÀU</span>
             <h4>Hoa Giới &amp; Vùng Xám Ranh Giới</h4>
             <p class="pillar-sub">Ngân hàng nhà ngoại · Văn phòng Kiểm toán · Xưởng dệt họ Phan · Bến tàu số 4</p>
             <ul>
               <li><strong>Bộ Tài chính Nam Kinh</strong> nắm ấn kiểm toán, đủ sức niêm phong sổ sách và đánh sập nhà băng Hoa thương tư nhân.</li>
-              <li><strong>Phân khu Cảnh bị Đường thủy &amp; Quân giới</strong> (Bùi Trầm Chu) kiểm soát quân chính quy ngoài vành đai và tuyến sông Hoàng Phố.</li>
+              <li><strong>Phân khu Cảnh bị Đường thủy &amp; Quân giới</strong> (Bùi Trầm Chu) kiểm soát quân chính quy ngoài vành đai và tuyến đường thủy sông Hoàng Phố.</li>
               <li><strong>Vùng xám Bến tàu số 4:</strong> địa bàn lỏng lẻo luật pháp của nghiệp đoàn <strong>Thủy Vận Hội</strong> và giới sát thủ độc hành.</li>
             </ul>
           </div>
         </div>
       </article>
 
-      <article class="content-card frosted-panel">
+      <article class="content-card deco-frame">
         <div class="section-head">
           <span class="section-num">II · TỪ ĐIỂN THUẬT NGỮ</span>
-          <h3>Thuật Ngữ &amp; Địa Danh Thường Gặp (1932)</h3>
+          <h3>Thuật Ngữ, Thiết Chế &amp; Địa Danh (1932)</h3>
         </div>
         <div class="term-table-wrap">
           <table class="term-table">
@@ -385,11 +448,11 @@
               </tr>
               <tr>
                 <td><strong>Ngân hàng Đông Dương</strong></td>
-                <td>Ngân hàng lớn của Pháp tại số 29 Bến Thượng Hải, nơi lưu giữ <strong>Két sắt tín thác số 19</strong> mẹ ruột bạn để lại.</td>
+                <td>Ngân hàng lớn của Pháp tại số 29 Bến Thượng Hải, nơi lưu giữ <strong>Két sắt tín thác số 19</strong> do người mẹ quá cố để lại.</td>
               </tr>
               <tr>
                 <td><strong>Thân Báo</strong></td>
-                <td>Tờ nhật báo tiếng Hoa lớn và có sức ảnh hưởng nhất Thượng Hải; mục tài chính và mục tin xã giao là vũ khí dư luận cực sắc.</td>
+                <td>Tờ nhật báo tiếng Hoa lớn và có sức ảnh hưởng bậc nhất Thượng Hải; mục tài chính và mục tin xã giao là công cụ dư luận cực sắc.</td>
               </tr>
               <tr>
                 <td><strong>Le Journal de Shanghai</strong></td>
@@ -409,12 +472,12 @@
       </article>
 
       <div class="two-col-grid">
-        <article class="content-card frosted-panel">
+        <article class="content-card deco-frame">
           <div class="section-head">
-            <span class="section-num">银 · TIỀN TỆ 1932</span>
-            <h3>Thước Đo Tiền Tệ Thực Tế</h3>
+            <span class="section-num">银 · HỆ THỐNG TIỀN TỆ</span>
+            <h3>Thước Đo Tiền Tệ Thực Tế (1932)</h3>
           </div>
-          <p class="panel-desc">Dùng để định lượng giá trị và mặc cả đúng tầm giá năm Dân Quốc 21.</p>
+          <p class="panel-desc">Dùng để đối chiếu giá trị giao dịch và mặc cả đúng thời giá năm Dân Quốc 21.</p>
           <div class="currency-stack">
             <div class="currency-box">
               <strong>Đồng bạc Đại dương (Ngân nguyên bằng bạc thật)</strong>
@@ -436,93 +499,93 @@
           </div>
         </article>
 
-        <article class="content-card frosted-panel">
+        <article class="content-card deco-frame">
           <div class="section-head">
-            <span class="section-num">礼 · TẬP QUÁN</span>
+            <span class="section-num">礼 · LỄ NGHI &amp; TẬP QUÁN</span>
             <h3>Tập Quán Thượng Lưu Đường Hà Phi</h3>
           </div>
           <ul class="rule-list">
             <li>
-              <strong>Phép gửi danh thiếp qua cổng sắt:</strong>
-              <span>Khách đến dinh thự Tô giới không tự tiện xông vào; phải đưa danh thiếp qua hộ vệ ngoài cổng để quản gia trình chủ nhà quyết định tiếp hay cáo bệnh.</span>
+              <strong>Phép trình danh thiếp qua cổng sắt:</strong>
+              <span>Khách đến dinh thự Tô giới không tự tiện bước vào; phải đưa danh thiếp qua hộ vệ ngoài cổng để quản gia trình chủ nhà quyết định tiếp hay cáo bệnh.</span>
             </li>
             <li>
-              <strong>Điện thoại tầng 1 &amp; đường dây riêng:</strong>
+              <strong>Điện thoại tiền sảnh &amp; đường dây riêng:</strong>
               <span>Máy điện thoại bàn ở tiền sảnh tầng 1 đi qua tổng đài chung và nằm trong tầm mắt người hầu/quản gia; chỉ đường dây đấu riêng trong thư phòng kín mới giữ được bí mật.</span>
             </li>
             <li>
-              <strong>Hàng rào Pháp văn:</strong>
+              <strong>Rào cản Pháp văn:</strong>
               <span>Tại Câu lạc bộ Pháp kiều, Tòa án Đặc khu hay Ngân hàng Đông Dương, việc đọc hiểu văn bản tiếng Pháp là ranh giới giữa người cầm đằng chuôi và người bị qua mặt trên giấy tờ.</span>
             </li>
             <li>
               <strong>Áp lực thể diện &amp; mục xã giao:</strong>
-              <span>Giới phu nhân thượng lưu hiếm khi to tiếng chợ búa; đòn đánh nằm ở những câu hỏi lịch thiệp giữa tiệc trà và những dòng tin bóng gió trên <em>Thân Báo</em>.</span>
+              <span>Giới phu nhân thượng lưu hiếm khi lớn tiếng; đòn đánh nằm ở những câu hỏi lịch thiệp giữa tiệc trà và những dòng tin bóng gió trên <em>Thân Báo</em>.</span>
             </li>
           </ul>
         </article>
       </div>
 
-      <article class="content-card frosted-panel">
+      <article class="content-card deco-frame">
         <div class="section-head">
-          <span class="section-num">策 · MẸO NHẬP VAI</span>
-          <h3>Bốn Mẹo Nhỏ Để Không Bị Dồn Vào Chân Tường</h3>
+          <span class="section-num">策 · KỶ YẾU NHẬP VAI</span>
+          <h3>Bốn Lưu Ý Khi Đối Thoại &amp; Lần Manh Mối</h3>
         </div>
         <div class="tips-grid">
           <div class="tip-box">
-            <strong>1. Dùng đúng ngoặc kép <code>"..."</code> cho lời nói</strong>
-            <p>Nhân vật trong truyện chỉ nghe những gì bạn đặt trong dấu <code>"..."</code> và thấy hành động bên ngoài; suy nghĩ thầm bạn viết ngoài ngoặc kép sẽ hoàn toàn được bảo mật.</p>
+            <strong>01 · Đặt lời nói trong ngoặc kép <code>"..."</code></strong>
+            <p>Nhân vật trong truyện chỉ nghe những gì bạn đặt trong dấu <code>"..."</code> và thấy hành động bên ngoài; suy nghĩ viết ngoài ngoặc kép hoàn toàn được bảo mật.</p>
           </div>
           <div class="tip-box">
-            <strong>2. Tự kiểm tra manh mối đi ngang khung hình</strong>
-            <p>Nếu thấy tờ báo, quyển sách, nhãn thuốc hay dấu niêm phong lạ, hãy chủ động mở xem hoặc hỏi dò — hệ thống không tự suy luận hộ bạn.</p>
+            <strong>02 · Chủ động mở xem vật chứng đi ngang khung hình</strong>
+            <p>Nếu thấy tờ báo, quyển sách, nhãn thuốc hay dấu niêm phong lạ, cần tự kiểm tra hoặc hỏi dò — hệ thống không tự suy luận thay.</p>
           </div>
           <div class="tip-box">
-            <strong>3. Nắm chắc ranh giới Tô giới Pháp</strong>
-            <p>Luật Tô giới, Hội đồng Y khoa và Công chứng viên Lãnh sự là lá chắn mạnh nhất của bạn trước cả quân cảnh lẫn Nam Kinh.</p>
+            <strong>03 · Vận dụng ranh giới Tô giới Pháp</strong>
+            <p>Luật Tô giới, Hội đồng Y khoa và Công chứng viên Lãnh sự là lá chắn vững chắc nhất trước cả quân cảnh Hoa giới lẫn kiểm toán Nam Kinh.</p>
           </div>
           <div class="tip-box">
-            <strong>4. Hồ sơ Turn 0 càng có điểm tựa thực tế càng hay</strong>
-            <p>Một tài năng ẩn (tiếng Pháp, tài chính, giải mã, bắn súng, y thuật...) sẽ được khóa kín hoàn toàn cho tới đúng lúc bạn chọn tung ra để lật kèo.</p>
+            <strong>04 · Gắn điểm tựa thực tế trong Hồ sơ Danh tịch</strong>
+            <p>Một sở trường ẩn (Pháp văn, tài chính, giải mã, bắn súng, y thuật...) sẽ được khóa kín hoàn toàn cho tới đúng lúc bạn chọn lộ diện để xoay chuyển cục diện.</p>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- ========== TAB 3: NHÂN VẬT & ĐỐI TRỌNG ========== -->
+    <!-- ========== TAB 3: HỒ SƠ NHÂN VẬT ========== -->
     <section class="tab-panel" id="tab-cast" aria-labelledby="castHeading">
-      <div class="panel-banner frosted-panel">
+      <div class="panel-banner deco-frame">
         <div class="section-head">
-          <span class="section-num">叁 · 群像</span>
-          <h2 id="castHeading">Dàn Nhân Vật Chính &amp; Đối Trọng 1932</h2>
+          <span class="section-num">叁 · 群像 · HỒ SƠ NHÂN VẬT</span>
+          <h2 id="castHeading">Tuyến Nhân Vật Chính &amp; Đối Trọng (1932)</h2>
         </div>
         <p class="panel-desc">
-          Phần dưới đây chỉ là thông tin bề mặt giúp bạn hình dung bối cảnh. Khi vào Turn 1, nhân vật của bạn chỉ quen những người đã gặp trong 2 tháng làm dâu — chưa từng chạm mặt hay biết danh tính Lâu Dã. Nhấn vào ảnh để phóng to.
+          Nội dung dưới đây chỉ trình bày thông tin bề mặt nhằm định hình bối cảnh. Khi vào lượt mở màn, nhân vật của bạn chỉ quen những người đã gặp trong hai tháng làm dâu — chưa từng chạm mặt hay biết danh tính Lâu Dã.
         </p>
 
         <div class="filter-bar" id="castFilterBar">
-          <button type="button" class="filter-pill active" data-filter="all">✦ Tất cả</button>
-          <button type="button" class="filter-pill" data-filter="lead">4 Nam Chính</button>
-          <button type="button" class="filter-pill" data-filter="rival">Đối Trọng Nữ &amp; Gia Tộc</button>
-          <button type="button" class="filter-pill" data-filter="support">Bùi Phủ &amp; Giới Pháp Kiều</button>
+          <button type="button" class="filter-pill active" data-filter="all">Toàn bộ danh sách</button>
+          <button type="button" class="filter-pill" data-filter="lead">Bốn tuyến nam chính</button>
+          <button type="button" class="filter-pill" data-filter="rival">Đối trọng nữ &amp; gia tộc</button>
+          <button type="button" class="filter-pill" data-filter="support">Bùi phủ &amp; giới Pháp kiều</button>
         </div>
       </div>
 
       <div class="cast-grid" id="castGrid"></div>
     </section>
 
-    <!-- ========== TAB 4: DIỆN MẠO & MÙI HƯƠNG ========== -->
+    <!-- ========== TAB 4: PHỤC TRANG & HƯƠNG KHÍ ========== -->
     <section class="tab-panel" id="tab-wardrobe" aria-labelledby="wardrobeHeading">
-      <div class="panel-banner frosted-panel">
+      <div class="panel-banner deco-frame">
         <div class="section-head">
-          <span class="section-num">肆 · 衣袂</span>
-          <h2 id="wardrobeHeading">Phục Trang, Tín Vật &amp; Mùi Hương 1932</h2>
+          <span class="section-num">肆 · 衣袂 · PHỤC TRANG &amp; HƯƠNG KHÍ</span>
+          <h2 id="wardrobeHeading">Tư Liệu Phục Trang, Tín Vật &amp; Mùi Hương (1932)</h2>
         </div>
         <p class="panel-desc">
-          Tư liệu phục trang và đồ vật nhận diện đặc trưng của các nhân vật chủ chốt. Bạn có thể thay ảnh minh họa cho từng thẻ ngay trong tệp <code>js/config.js</code>.
+          Ghi chép về trang phục luân phiên, vật dụng tùy thân và hương khí đặc trưng của từng nhân vật. Đường dẫn ảnh minh họa được khai báo tập trung tại <code>js/config.js</code>.
         </p>
 
         <div class="filter-bar" id="wardrobeFilterBar">
-          <button type="button" class="filter-pill active" data-wfilter="all">✦ Tất cả</button>
+          <button type="button" class="filter-pill active" data-wfilter="all">Tất cả</button>
           <button type="button" class="filter-pill" data-wfilter="bui">Bùi Trầm Chu</button>
           <button type="button" class="filter-pill" data-wfilter="trinh">Trịnh Thanh Hoài</button>
           <button type="button" class="filter-pill" data-wfilter="manh">Mạnh Hạc Niên</button>
@@ -534,73 +597,73 @@
       <div class="wardrobe-grid" id="wardrobeGrid"></div>
     </section>
 
-    <!-- ========== TAB 5: ĐỊA BÀN 1932 ========== -->
+    <!-- ========== TAB 5: ĐỊA BÀN TAM GIỚI ========== -->
     <section class="tab-panel" id="tab-locations" aria-labelledby="locHeading">
-      <div class="panel-banner frosted-panel">
+      <div class="panel-banner deco-frame">
         <div class="section-head">
-          <span class="section-num">伍 · 境域</span>
-          <h2 id="locHeading">Bản Đồ Công Khai &amp; Di Chuyển Thượng Hải (1932)</h2>
+          <span class="section-num">伍 · 境域 · ĐỊA BÀN TAM GIỚI</span>
+          <h2 id="locHeading">Bản Đồ Công Khai &amp; Thời Gian Di Chuyển (1932)</h2>
         </div>
         <p class="panel-desc">
-          Thời gian di chuyển thực tế giữa các khu vực: xe hơi mất khoảng 15–40 phút, xe kéo tay mất 35–45 phút. Đèn đường vàng dọc đường Hà Phi lên đèn lúc 17:00.
+          Lộ trình thực tế giữa các khu vực: xe hơi mất khoảng 15–40 phút, xe kéo tay mất 35–45 phút. Đèn đường vàng dọc hàng ngô đồng đường Hà Phi lên sáng lúc 17:00.
         </p>
 
         <div class="transit-strip">
-          <span><strong>[1] Tô Giới Pháp</strong> (Đường Hà Phi)</span>
-          <span class="transit-arrow">── Xe hơi 15–20p | Xe kéo 35–45p ──▶</span>
-          <span><strong>[2] Bến Thượng Hải</strong> (Ngân hàng Đông Dương)</span>
-          <span class="transit-arrow">── 15–25p ──▶</span>
-          <span><strong>[3] Hoa Giới &amp; Bến Tàu Số 4</strong></span>
-          <span class="transit-arrow">── 30–40p ──▶</span>
-          <span><strong>[4] Vành Đai Đường Thủy</strong></span>
+          <span><strong>[I] Tô giới Pháp</strong> (Đường Hà Phi)</span>
+          <span class="transit-arrow">— Xe hơi 15–20p · Xe kéo 35–45p →</span>
+          <span><strong>[II] Bến Thượng Hải</strong> (Ngân hàng Đông Dương)</span>
+          <span class="transit-arrow">— 15–25p →</span>
+          <span><strong>[III] Hoa giới &amp; Bến tàu số 4</strong></span>
+          <span class="transit-arrow">— 30–40p →</span>
+          <span><strong>[IV] Vành đai đường thủy</strong></span>
         </div>
       </div>
 
       <div class="location-grid" id="locationGrid"></div>
 
-      <article class="content-card frosted-panel floorplan-card">
+      <article class="content-card deco-frame">
         <div class="section-head">
-          <span class="section-num">邸 · 42</span>
-          <h3>Bố Cục Nội Bộ Dương Lâu Số 42 Đường Hà Phi</h3>
+          <span class="section-num">邸 · 42 · BẢN VẼ NỘI BỘ</span>
+          <h3>Bố Cục Dương Lâu Số 42 Đường Hà Phi</h3>
         </div>
         <div class="floorplan-grid">
           <div class="floor-box">
             <h4>Tầng 1 · Tiền sảnh &amp; Nhà kính</h4>
-            <p>Tiền sảnh có đồng hồ quả lắc lớn và máy điện thoại bàn quay số chung. Phòng ăn nhỏ ngăn bằng bình phong kính màu hoa diên vĩ; <strong>Nhà kính phong lan trắng</strong> lắp hệ thống ống đồng giữ nhiệt bốn mùa, kệ sách và buồng kho nhỏ mở ra cổng phụ phía sau.</p>
+            <p>Tiền sảnh có đồng hồ quả lắc lớn và máy điện thoại bàn quay số chung. Phòng ăn nhỏ ngăn bằng bình phong kính màu hoa diên vĩ; <strong>Nhà kính phong lan trắng</strong> lắp ống đồng giữ nhiệt bốn mùa, kệ sách và buồng kho nhỏ mở ra cổng phụ phía sau.</p>
           </div>
           <div class="floor-box">
             <h4>Tầng 2 Cánh Tây · Phòng ngủ &amp; Thư phòng</h4>
-            <p>Phòng ngủ chính của vợ chồng có lò sưởi đá cẩm thạch, thông sang phòng tắm riêng đặt bồn tắm chân sư tử. <strong>Thư phòng Tây</strong> cửa khóa kín, Bùi Trầm Chu giữ chìa, có điện thoại quân vụ đấu dây riêng.</p>
+            <p>Phòng ngủ chính có lò sưởi đá cẩm thạch, thông sang phòng tắm đặt bồn chân sư tử. <strong>Thư phòng Tây</strong> luôn khóa kín, Bùi Trầm Chu giữ chìa, đặt đường dây điện thoại quân vụ đấu riêng.</p>
           </div>
           <div class="floor-box">
-            <h4>Tầng Hầm Cánh Tây · Trường bắn</h4>
-            <p>Phòng tập bắn cách âm hoàn toàn, tách biệt khỏi tiếng xe cộ và tuần cảnh ngoài đường Hà Phi.</p>
+            <h4>Tầng Hầm Cánh Tây · Phòng tập bắn</h4>
+            <p>Không gian tập bắn cách âm hoàn toàn, tách biệt khỏi âm thanh đường phố và tuần bổ ngoài đường Hà Phi.</p>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- ========== TAB 6: SƠ ĐỒ QUAN HỆ ========== -->
+    <!-- ========== TAB 6: ĐỒ BIỂU LIÊN KẾT ========== -->
     <section class="tab-panel" id="tab-board" aria-labelledby="boardHeading">
-      <div class="panel-banner frosted-panel">
+      <div class="panel-banner deco-frame">
         <div class="section-head">
-          <span class="section-num">陆 · 关系网</span>
-          <h2 id="boardHeading">Sơ Đồ Dây Liên Kết Thượng Hải (Trạng Thái Mở Màn)</h2>
+          <span class="section-num">陆 · 关系网 · ĐỒ BIỂU LIÊN KẾT</span>
+          <h2 id="boardHeading">Đồ Biểu Liên Kết Công Khai (Trạng Thái Mở Màn)</h2>
         </div>
         <p class="panel-desc">
-          Chạm vào từng thẻ nhân vật trên bảng để lọc riêng các sợi dây liên kết công khai ở thời điểm Turn 1 (không tiết lộ bí mật chưa điều tra).
+          Chọn từng thẻ danh tính để lọc riêng các tuyến liên hệ bề mặt ở thời điểm khởi đầu (tuyệt đối không tiết lộ bí mật chưa xác minh).
         </p>
 
         <div class="board-toolbar">
-          <button type="button" class="filter-pill active" id="btnResetBoard">↺ Hiện tất cả dây nối</button>
+          <button type="button" class="filter-pill active" id="btnResetBoard">Hiển thị toàn bộ tuyến nối</button>
           <div class="board-legend">
-            <span><i class="legend-line solid"></i> Liên kết trực tiếp</span>
-            <span><i class="legend-line dashed"></i> Tiếp xúc / Giằng co ngầm</span>
+            <span><i class="legend-line solid"></i> Ràng buộc trực tiếp</span>
+            <span><i class="legend-line dashed"></i> Tiếp xúc · Giằng co bề mặt</span>
           </div>
         </div>
       </div>
 
-      <div class="board-shell frosted-panel">
+      <div class="board-shell deco-frame">
         <div class="board-canvas" id="boardCanvas">
           <svg class="wires-svg" id="wiresSvg" aria-hidden="true"></svg>
           <div class="wire-labels" id="wireLabels" aria-hidden="true"></div>
@@ -638,7 +701,7 @@
           </button>
 
           <button type="button" class="board-node pos-user highlight-node" id="node-user">
-            <span class="node-thumb" data-thumb="user">YOU</span>
+            <span class="node-thumb" data-thumb="user">主</span>
             <div>
               <strong>{{user}}</strong>
               <small>Thiếu phu nhân · Két 19</small>
@@ -688,12 +751,12 @@
       </div>
     </section>
 
-    <!-- ========== TAB 7: VOICE & KHẨU KHÍ ========== -->
+    <!-- ========== TAB 7: KHẨU KHÍ & ÂM LỤC ========== -->
     <section class="tab-panel" id="tab-voice" aria-labelledby="voiceHeading">
-      <div class="content-card frosted-panel">
+      <div class="content-card deco-frame">
         <div class="section-head">
-          <span class="section-num">柒 · 絮语</span>
-          <h2 id="voiceHeading">Khẩu Khí Đặc Trưng (“Nhung Mềm Bọc Thép”)</h2>
+          <span class="section-num">柒 · 絮语 · KHẨU KHÍ NHÂN VẬT</span>
+          <h2 id="voiceHeading">Mẫu Thoại “Nhung Mềm Bọc Thép”</h2>
         </div>
 
         <div class="filter-bar" id="quoteFilterBar">
@@ -707,16 +770,16 @@
         <div class="quote-stage" id="quoteStage"></div>
       </div>
 
-      <div class="content-card frosted-panel">
+      <div class="content-card deco-frame">
         <div class="voice-header">
           <div>
-            <span class="section-num">声韵 · AUDIO ARCHIVE</span>
-            <h3>Kho Giọng Nói Nhân Vật</h3>
-            <p class="panel-desc">Gắn đường dẫn file âm thanh (<code>.mp3 / .wav / .m4a</code>) trong <code>js/config.js</code>. Hoạt động trên cả iOS Safari, Android và PC.</p>
+            <span class="section-num">声韵 · KHO ÂM LỤC</span>
+            <h3>Lưu Trữ Giọng Nói Nhân Vật</h3>
+            <p class="panel-desc">Gắn đường dẫn tệp âm thanh (<code>.mp3 / .wav / .m4a</code>) trong <code>js/config.js</code>. Hoạt động ổn định trên Android, iOS Safari và máy tính.</p>
           </div>
           <div class="voice-queue-btns">
-            <button type="button" class="primary-btn" id="btnPlayAllVoice">✦ Nghe lần lượt</button>
-            <button type="button" class="secondary-btn" id="btnStopVoice">✧ Dừng</button>
+            <button type="button" class="primary-btn" id="btnPlayAllVoice">Phát tuần tự</button>
+            <button type="button" class="secondary-btn" id="btnStopVoice">Dừng phát</button>
           </div>
         </div>
 
@@ -724,12 +787,12 @@
       </div>
     </section>
 
-    <!-- ========== TAB 8: BỘ LỆNH & KHỞI TẠO HỒ SƠ ========== -->
+    <!-- ========== TAB 8: LỆNH & HỒ SƠ DANH TỊCH ========== -->
     <section class="tab-panel" id="tab-guide" aria-labelledby="guideHeading">
-      <article class="content-card frosted-panel">
+      <article class="content-card deco-frame">
         <div class="section-head">
-          <span class="section-num">捌 · 指令</span>
-          <h2 id="guideHeading">Bảng Lệnh Tương Tác Trong Lúc Chơi</h2>
+          <span class="section-num">捌 · 指令 · BẢNG LỆNH TRA CỨU</span>
+          <h2 id="guideHeading">Bộ Lệnh Tương Tác Trong Phiên Chơi</h2>
         </div>
 
         <div class="term-table-wrap">
@@ -749,7 +812,7 @@
               </tr>
               <tr>
                 <td><code>!thutin</code></td>
-                <td>Xem danh thiếp, thư tay, lời nhắn điện thoại và các mốc hẹn có giờ bạn đang nắm</td>
+                <td>Xem danh thiếp, thư tay, lời nhắn điện thoại và các mốc hẹn có giờ đang nắm giữ</td>
                 <td><code>+0 Turn</code> <em>(nếu gõ riêng)</em></td>
               </tr>
               <tr>
@@ -776,7 +839,7 @@
           </table>
         </div>
 
-        <p class="panel-desc" style="margin-top:16px;">Nhấn từng nút lệnh dưới đây để xem trước định dạng hiển thị trong game:</p>
+        <p class="panel-desc" style="margin-top:16px;">Chọn lệnh dưới đây để xem trước định dạng xuất bản trong khung thoại:</p>
 
         <div class="filter-bar" id="cmdTabs">
           <button type="button" class="filter-pill active" data-cmd="thanbao">!thanbao</button>
@@ -791,44 +854,44 @@
       </article>
 
       <div class="two-col-grid">
-        <article class="content-card frosted-panel">
+        <article class="content-card deco-frame">
           <div class="section-head">
-            <span class="section-num">笺注 · TURN 0</span>
-            <h3>Lưu Ý Trước Khi Điền Hồ Sơ</h3>
+            <span class="section-num">笺注 · KHỞI HỒ SƠ</span>
+            <h3>Quy Định Trước Khi Lập Danh Tịch</h3>
           </div>
           <ul class="rule-list">
             <li>
-              <strong>Điều kiện nhân vật:</strong>
-              <span>Nhân vật của bạn cố định là <strong>Nữ, từ 18 tuổi trở lên</strong>, hiện giữ danh phận <strong>Thiếu phu nhân Bùi phủ</strong> tại số 42 đường Hà Phi.</span>
+              <strong>Điều kiện bắt buộc:</strong>
+              <span>Nhân vật cố định là <strong>Nữ, từ 18 tuổi trở lên</strong>, giữ danh phận <strong>Thiếu phu nhân Bùi phủ</strong> tại số 42 đường Hà Phi.</span>
             </li>
             <li>
               <strong>Đồng bộ họ gia tộc:</strong>
-              <span>Họ trong mục <em>Họ và tên</em> sẽ tự động đồng bộ sang cha ruột (<code>[HỌ] Vĩnh Khang</code>), mẹ kế (<code>Tiêu Thục Trân</code>) và anh/em cùng cha khác mẹ (<code>[HỌ] Gia Thành</code>) — hoặc dùng tên riêng do bạn tự đặt.</span>
+              <span>Họ trong mục <em>Họ và tên</em> tự động đồng bộ sang cha ruột (<code>[HỌ] Vĩnh Khang</code>), mẹ kế (<code>Tiêu Thục Trân</code>) và anh/em cùng cha khác mẹ (<code>[HỌ] Gia Thành</code>) — hoặc dùng tên riêng do bạn tự đặt.</span>
             </li>
             <li>
               <strong>Bảo mật tầng thông tin:</strong>
-              <span>Những mục như <em>Thái độ thực sự</em> và <em>Năng lực ẩn / Bí mật</em> được khóa kín ở Turn 1 — không nhân vật nào tự nhiên đoán ra nếu bạn chưa để lộ.</span>
+              <span>Các mục <em>Thái độ thực sự</em> và <em>Năng lực ẩn / Bí mật</em> được khóa kín ở lượt mở màn — không nhân vật nào suy đoán trước khi có dấu vết trong truyện.</span>
             </li>
             <li>
-              <strong>Cách bắt đầu Turn 1:</strong>
-              <span>Điền các ô bên cạnh (ô nào muốn mở cứ để <code>[Tự động]</code>), bấm <strong>Sao chép mẫu</strong> rồi dán thẳng vào khung chat AI để mở màn.</span>
+              <strong>Trình tự khởi tạo:</strong>
+              <span>Hoàn thiện các mục bên cạnh (phần bỏ ngỏ để <code>[Tự động]</code>), bấm <strong>Sao chép hồ sơ</strong> rồi dán vào khung đối thoại để mở màn Turn 1.</span>
             </li>
           </ul>
           <div class="hero-cta-row">
-            <a class="primary-btn" id="guidePlayLink" href="#" target="_blank" rel="noopener noreferrer">✦ Mở Google AI Studio ↗</a>
+            <a class="primary-btn" id="guidePlayLink" href="#" target="_blank" rel="noopener noreferrer">Khởi Chạy Google AI Studio ↗</a>
           </div>
         </article>
 
-        <article class="content-card frosted-panel">
+        <article class="content-card deco-frame">
           <div class="form-head">
             <div>
-              <span class="section-num">档案表 · PROFILE</span>
-              <h3>Mẫu Hồ Sơ Định Danh ({{user}})</h3>
+              <span class="section-num">档案表 · DANH TỊCH</span>
+              <h3>Biểu Mẫu Hồ Sơ ({{user}})</h3>
             </div>
             <div class="form-actions">
-              <button type="button" class="ghost-btn" id="btnPreviewRaw">👁 Xem văn bản mẫu</button>
-              <button type="button" class="ghost-btn" id="btnResetForm">↺ Khôi phục</button>
-              <button type="button" class="primary-btn" id="btnCopyProfile">📋 Sao chép mẫu</button>
+              <button type="button" class="ghost-btn" id="btnPreviewRaw">Xem bản văn</button>
+              <button type="button" class="ghost-btn" id="btnResetForm">Đặt lại</button>
+              <button type="button" class="primary-btn" id="btnCopyProfile">Sao chép hồ sơ</button>
             </div>
           </div>
 
@@ -846,7 +909,7 @@
 
             <div class="form-row-2">
               <label class="field">
-                <span>Đại từ ngôi thứ 3 (lời dẫn &amp; HUD)</span>
+                <span>Đại từ ngôi thứ ba (lời dẫn &amp; HUD)</span>
                 <select id="fPronoun">
                   <option value="cô">cô (mặc định)</option>
                   <option value="nàng">nàng</option>
@@ -859,28 +922,28 @@
             </div>
 
             <label class="field">
-              <span>Ngoại hình, Phong cách ăn mặc &amp; Mùi hương đặc trưng</span>
-              <textarea id="fAppearance" rows="2" placeholder="VD: Sườn xám lụa nhạt, trâm ngọc nhỏ, mùi hoa trà nhạt..."></textarea>
+              <span>Ngoại hình, phục sức &amp; mùi hương đặc trưng</span>
+              <textarea id="fAppearance" rows="2" placeholder="VD: Sườn xám lụa nhạt, trâm ngọc nhỏ, mùi hoa trà dịu..."></textarea>
             </label>
 
             <label class="field">
-              <span>Thể trạng &amp; Vật dụng mang theo (Mặc định có Chìa khóa đồng nhỏ của mẹ)</span>
+              <span>Thể trạng &amp; vật dụng mang theo (Mặc định có Chìa khóa đồng nhỏ của mẹ)</span>
               <textarea id="fHealthItems" rows="2" placeholder="VD: Khỏe mạnh; mang thêm đồng hồ quả quýt bạc..."></textarea>
             </label>
 
             <label class="field">
-              <span>Tính cách bề ngoài &amp; Thái độ thực sự với Bùi Trầm Chu / Nhà ngoại</span>
-              <textarea id="fPersonality" rows="2" placeholder="VD: Ngoài mặt điềm đạm lễ độ; bên trong dè chừng Bùi Trầm Chu và muốn đòi lại quyền thừa kế..."></textarea>
+              <span>Tính cách bề ngoài &amp; thái độ thực sự với Bùi Trầm Chu / nhà ngoại</span>
+              <textarea id="fPersonality" rows="2" placeholder="VD: Bề ngoài điềm đạm giữ lễ; bên trong dè chừng Bùi Trầm Chu và giữ khoảng cách với nhà ngoại..."></textarea>
             </label>
 
             <label class="field">
-              <span>Năng lực ẩn, Bí mật cá nhân hoặc Điểm yếu (Khóa kín ở Turn 1)</span>
-              <textarea id="fSecret" rows="2" placeholder="VD: Thông thạo tiếng Pháp và kế toán ngân hàng, biết bắn súng lục..."></textarea>
+              <span>Năng lực ẩn, bí mật cá nhân hoặc điểm yếu (Khóa kín ở Turn 1)</span>
+              <textarea id="fSecret" rows="2" placeholder="VD: Thông thạo Pháp văn và kế toán ngân hàng, biết bắn súng lục..."></textarea>
             </label>
 
             <div class="form-row-2">
               <label class="field">
-                <span>Chế độ Thân mật / 18+</span>
+                <span>Chế độ thân mật / 18+</span>
                 <select id="fIntimacyMode">
                   <option value="[1] Kiềm chế">[1] Kiềm chế (Mặc định — Điện ảnh)</option>
                   <option value="[2] 18+">[2] 18+ (Trực diện văn học)</option>
@@ -895,8 +958,8 @@
 
           <div class="raw-box" id="rawBox" hidden>
             <div class="raw-box-head">
-              <strong>Văn bản Hồ Sơ Định Danh chuẩn (sẵn sàng dán vào khung chat)</strong>
-              <button type="button" class="close-mini" id="btnCloseRaw">✕</button>
+              <strong>Bản văn Hồ sơ Danh tịch chuẩn (sẵn sàng sao chép)</strong>
+              <button type="button" class="close-mini" id="btnCloseRaw">×</button>
             </div>
             <pre id="rawOutput"></pre>
           </div>
@@ -906,22 +969,23 @@
 
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- ================= CHÂN TRANG ================= -->
   <footer class="site-footer">
-    <p>护城霜秋 · Hộ Thành Sương Thu — Bùi Trầm Chu &amp; Cờ Tàn Tô Giới (Thượng Hải 1932)</p>
-    <a id="mainSiteBottom" href="#" target="_blank" rel="noopener noreferrer">≺✦ Quay về Website chính</a>
+    <div class="footer-rule" aria-hidden="true"><span>护城霜秋 · 民国二十一年</span></div>
+    <p>Hộ Thành Sương Thu — Bùi Trầm Chu &amp; Cờ Tàn Tô Giới (Thượng Hải 1932)</p>
+    <a id="mainSiteBottom" href="#" target="_blank" rel="noopener noreferrer">≺ Quay về Trang Tổng Hợp</a>
   </footer>
 
-  <!-- ================= LIGHTBOX PHÓNG TO ẢNH ================= -->
+  <!-- ================= HỘP PHÓNG TO TƯ LIỆU ẢNH ================= -->
   <div class="lightbox" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
-    <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Đóng ảnh">✕</button>
+    <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Đóng">×</button>
     <figure class="lightbox-body">
       <img id="lightboxImg" alt="" />
       <figcaption id="lightboxCaption"></figcaption>
     </figure>
   </div>
 
-  <!-- ================= THÔNG BÁO TOAST & AUDIO ================= -->
+  <!-- ================= THÔNG BÁO & PHÁT ÂM THANH ================= -->
   <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
   <audio id="bgmAudio" preload="metadata" playsinline></audio>
   <audio id="voiceAudio" preload="metadata" playsinline></audio>

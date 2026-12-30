@@ -1,5 +1,6 @@
 /* ==========================================================================
-   HỘ THÀNH SƯƠNG THU (1932) — LOGIC TƯƠNG TÁC ĐA NỀN TẢNG (PC / ANDROID / IOS)
+   HỘ THÀNH SƯƠNG THU (1932) — ĐIỀU KHIỂN LÕI, VIDEO NỀN & ÂM THANH ĐA NỀN
+   Tương thích Android, iOS Safari & Laptop/PC
    ========================================================================== */
 
 (function () {
@@ -7,7 +8,7 @@
 
   const $ = (id) => document.getElementById(id);
 
-  /* -------------------- BIẾN TRẠNG THÁI CHUNG -------------------- */
+  /* -------------------- BIẾN TRẠNG THÁI -------------------- */
   let currentTrackIndex = 0;
   let isBgmPlaying = false;
   let isBgmLoop = true;
@@ -16,6 +17,12 @@
   let voiceQueueIndex = 0;
   let focusedNodeId = null;
   let toastTimer = null;
+  let isVideoEnabled = true;
+
+  try {
+    const savedVid = localStorage.getItem("htst_video_on");
+    if (savedVid === "0") isVideoEnabled = false;
+  } catch (e) {}
 
   /* -------------------- TIỆN ÍCH CHUNG -------------------- */
   function showToast(msg) {
@@ -34,6 +41,10 @@
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   }
 
+  function isVideoPath(path) {
+    return typeof path === "string" && /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(path.trim());
+  }
+
   function setSafeLink(el, url, fallbackMsg) {
     if (!el) return;
     const valid = url && url !== "#";
@@ -41,12 +52,12 @@
     if (!valid) {
       el.addEventListener("click", (e) => {
         e.preventDefault();
-        showToast(fallbackMsg || "Hãy gắn đường dẫn trong js/config.js trước khi mở.");
+        showToast(fallbackMsg || "Chưa gắn đường dẫn tại js/config.js.");
       });
     }
   }
 
-  /* -------------------- CHẾ ĐỘ SÁNG / TỐI -------------------- */
+  /* -------------------- SẮC ĐỘ SÁNG / TỐI -------------------- */
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     try {
@@ -55,12 +66,11 @@
 
     const isDark = theme === "dark";
     const meta = $("metaThemeColor");
-    if (meta) meta.setAttribute("content", isDark ? "#0d161c" : "#D4E5EF");
+    if (meta) meta.setAttribute("content", isDark ? "#0d171f" : "#D4E5EF");
 
-    const btnTheme = $("btnTheme");
-    const gateThemeBtn = $("gateThemeBtn");
-    if (btnTheme) btnTheme.textContent = isDark ? "☀" : "☾";
-    if (gateThemeBtn) gateThemeBtn.textContent = isDark ? "☀ Chế độ Sáng" : "☾ Chế độ Tối";
+    const label = isDark ? "Nhật sắc" : "Dạ sắc";
+    if ($("btnTheme")) $("btnTheme").textContent = label;
+    if ($("gateThemeBtn")) $("gateThemeBtn").textContent = label;
   }
 
   function toggleTheme() {
@@ -68,7 +78,74 @@
     applyTheme(cur === "dark" ? "light" : "dark");
   }
 
-  /* -------------------- CHUYỂN TAB "ẤN ĐÂU CHUYỂN TỚI ĐÓ" -------------------- */
+  /* -------------------- VIDEO NỀN CHO GATE & TRANG CHÍNH -------------------- */
+  function mountBgLayer(videoId, imgId, videoPath, fallbackImgPath) {
+    const videoEl = $(videoId);
+    const imgEl = $(imgId);
+
+    // Tự động nhận diện nếu người dùng dán file .mp4 vào trường ảnh dự phòng
+    let finalVideo = videoPath || "";
+    let finalImg = fallbackImgPath || "";
+    if (!finalVideo && isVideoPath(finalImg)) {
+      finalVideo = finalImg;
+      finalImg = "";
+    } else if (isVideoPath(finalImg)) {
+      finalImg = "";
+    }
+
+    if (imgEl && finalImg) {
+      imgEl.src = finalImg;
+      imgEl.onload = () => imgEl.classList.add("loaded");
+      imgEl.onerror = () => imgEl.classList.remove("loaded");
+    }
+
+    if (videoEl && finalVideo) {
+      if (finalImg) videoEl.setAttribute("poster", finalImg);
+      videoEl.muted = true;
+      videoEl.defaultMuted = true;
+      videoEl.loop = true;
+      videoEl.playsInline = true;
+      videoEl.src = finalVideo;
+
+      videoEl.addEventListener("loadeddata", () => {
+        videoEl.classList.add("loaded");
+        syncVideoPlayback();
+      });
+      videoEl.addEventListener("error", () => {
+        videoEl.classList.remove("loaded");
+      });
+      videoEl.load();
+    }
+  }
+
+  function syncVideoPlayback() {
+    const videos = [$("gateBgVideo"), $("pageBgVideo")].filter(Boolean);
+    videos.forEach((v) => {
+      if (!v.getAttribute("src")) return;
+      if (isVideoEnabled) {
+        v.classList.remove("is-paused");
+        const p = v.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else {
+        v.pause();
+        v.classList.add("is-paused");
+      }
+    });
+
+    if ($("btnVideoToggle")) $("btnVideoToggle").textContent = isVideoEnabled ? "Cảnh nền" : "Nền tĩnh";
+    if ($("gateVideoBtn")) $("gateVideoBtn").textContent = isVideoEnabled ? "Cảnh động" : "Nền tĩnh";
+  }
+
+  function toggleBgVideo() {
+    isVideoEnabled = !isVideoEnabled;
+    try {
+      localStorage.setItem("htst_video_on", isVideoEnabled ? "1" : "0");
+    } catch (e) {}
+    syncVideoPlayback();
+    showToast(isVideoEnabled ? "Đã mở chuyển động cảnh nền." : "Đã giữ cảnh nền tĩnh.");
+  }
+
+  /* -------------------- CHUYỂN MỤC (TAB NAVIGATION) -------------------- */
   function switchTab(tabId) {
     const panels = document.querySelectorAll(".tab-panel");
     const btns = document.querySelectorAll(".tab-btn, .drawer-tab-btn");
@@ -99,7 +176,7 @@
     closeMobileDrawer();
   }
 
-  /* -------------------- MOBILE DRAWER -------------------- */
+  /* -------------------- NGĂN KÉO MỤC LỤC (DI ĐỘNG) -------------------- */
   function openMobileDrawer() {
     const d = $("mobileDrawer");
     if (!d) return;
@@ -116,7 +193,7 @@
     document.body.classList.remove("modal-open");
   }
 
-  /* -------------------- LIGHTBOX ZOOM ẢNH -------------------- */
+  /* -------------------- HỘP PHÓNG TO TƯ LIỆU ẢNH -------------------- */
   function openLightbox(src, caption) {
     if (!src) return;
     const modal = $("lightboxModal");
@@ -137,10 +214,10 @@
     document.body.classList.remove("modal-open");
   }
 
-  /* -------------------- HỆ THỐNG RADIO FM & NHẠC NỀN -------------------- */
+  /* -------------------- ĐÀI PHÁT THANH TÔ GIỚI (BGM) -------------------- */
   function getTrack(index) {
     const list = CHAR_CONFIG.bgmPlaylist || [];
-    if (!list.length) return { title: "Chưa có nhạc nền", artist: "Cấu hình tại js/config.js", url: "" };
+    if (!list.length) return { title: "Chưa có âm nền", artist: "Cấu hình tại js/config.js", url: "" };
     const safeIdx = ((index % list.length) + list.length) % list.length;
     currentTrackIndex = safeIdx;
     return list[safeIdx];
@@ -156,7 +233,7 @@
     if ($("btnPlayPauseBgm")) $("btnPlayPauseBgm").textContent = playTxt;
     if ($("btnMiniBgm")) $("btnMiniBgm").textContent = playTxt;
     if ($("btnRadioToggle")) $("btnRadioToggle").classList.toggle("is-playing", isBgmPlaying);
-    if ($("radioBtnLabel")) $("radioBtnLabel").textContent = isBgmPlaying ? "♪ Đang phát ▾" : "♪ Radio ▾";
+    if ($("radioBtnLabel")) $("radioBtnLabel").textContent = isBgmPlaying ? "Đang phát" : "Đài FM";
   }
 
   function loadAndPlayBgm(index, shouldPlay) {
@@ -166,7 +243,7 @@
 
     if (!audio) return;
     if (!track.url) {
-      if (shouldPlay) showToast("Chưa gắn link nhạc nền trong js/config.js (bgmPlaylist).");
+      if (shouldPlay) showToast("Chưa khai báo đường dẫn nhạc nền tại js/config.js.");
       isBgmPlaying = false;
       updateRadioUI();
       return;
@@ -191,7 +268,7 @@
           .catch(() => {
             isBgmPlaying = false;
             updateRadioUI();
-            showToast("Trình duyệt chặn phát tự động. Hãy chạm lại nút Phát.");
+            showToast("Trình duyệt tạm chặn tự phát âm thanh. Hãy chạm lại nút phát.");
           });
       }
     } else {
@@ -205,7 +282,7 @@
     loadAndPlayBgm(currentTrackIndex, !isBgmPlaying);
   }
 
-  /* -------------------- HỆ THỐNG VOICE ARCHIVE -------------------- */
+  /* -------------------- KHO ÂM LỤC (VOICE ARCHIVE) -------------------- */
   function stopVoicePlayback() {
     const vAudio = $("voiceAudio");
     voiceQueueActive = false;
@@ -225,7 +302,7 @@
 
     if (!item.url) {
       stopVoicePlayback();
-      showToast(`Chưa gắn link file voice "${item.title}" trong js/config.js.`);
+      showToast(`Chưa gắn tệp âm lục cho mục "${item.title}" trong js/config.js.`);
       return;
     }
 
@@ -242,28 +319,27 @@
     if (p && typeof p.catch === "function") {
       p.catch(() => {
         stopVoicePlayback();
-        showToast("Không phát được tệp âm thanh. Kiểm tra đường dẫn trong js/config.js.");
+        showToast("Không phát được tệp âm lục. Kiểm tra đường dẫn tại js/config.js.");
       });
     }
   }
 
-  /* -------------------- DỰNG GIAO DIỆN TỪ CONFIG -------------------- */
+  /* -------------------- KHỞI TẠO TƯ LIỆU & LIÊN KẾT -------------------- */
   function initMediaAndLinks() {
-    setSafeLink($("gateMainSite"), CHAR_CONFIG.mainSiteUrl, "Hãy cấu hình mainSiteUrl trong js/config.js.");
-    setSafeLink($("mainSiteTop"), CHAR_CONFIG.mainSiteUrl, "Hãy cấu hình mainSiteUrl trong js/config.js.");
-    setSafeLink($("mainSiteBottom"), CHAR_CONFIG.mainSiteUrl, "Hãy cấu hình mainSiteUrl trong js/config.js.");
+    setSafeLink($("gateMainSite"), CHAR_CONFIG.mainSiteUrl, "Chưa cấu hình mainSiteUrl tại js/config.js.");
+    setSafeLink($("mainSiteTop"), CHAR_CONFIG.mainSiteUrl, "Chưa cấu hình mainSiteUrl tại js/config.js.");
+    setSafeLink($("mainSiteBottom"), CHAR_CONFIG.mainSiteUrl, "Chưa cấu hình mainSiteUrl tại js/config.js.");
 
-    setSafeLink($("playLink"), CHAR_CONFIG.playUrl, "Hãy dán link Google AI Studio vào playUrl trong js/config.js.");
-    setSafeLink($("drawerPlayLink"), CHAR_CONFIG.playUrl, "Hãy dán link Google AI Studio vào playUrl trong js/config.js.");
-    setSafeLink($("guidePlayLink"), CHAR_CONFIG.playUrl, "Hãy dán link Google AI Studio vào playUrl trong js/config.js.");
-    setSafeLink($("sourceLink"), CHAR_CONFIG.avatarSourceUrl, "Chưa gắn nguồn ảnh trong js/config.js.");
+    setSafeLink($("playLink"), CHAR_CONFIG.playUrl, "Hãy dán đường dẫn Google AI Studio vào playUrl tại js/config.js.");
+    setSafeLink($("drawerPlayLink"), CHAR_CONFIG.playUrl, "Hãy dán đường dẫn Google AI Studio vào playUrl tại js/config.js.");
+    setSafeLink($("guidePlayLink"), CHAR_CONFIG.playUrl, "Hãy dán đường dẫn Google AI Studio vào playUrl tại js/config.js.");
+    setSafeLink($("sourceLink"), CHAR_CONFIG.avatarSourceUrl, "Chưa gắn nguồn tư liệu ảnh tại js/config.js.");
 
-    if (CHAR_CONFIG.pageBg && $("pageBgImg")) {
-      $("pageBgImg").src = CHAR_CONFIG.pageBg;
-      $("pageBgImg").onload = () => $("pageBgImg").classList.add("loaded");
-    }
+    // Gắn video nền & ảnh dự phòng cho cả Gate lẫn Trang chính
+    mountBgLayer("gateBgVideo", "gateBgImg", CHAR_CONFIG.gateVideoBg || CHAR_CONFIG.mainVideoBg, CHAR_CONFIG.gateBgPoster || CHAR_CONFIG.pageBg);
+    mountBgLayer("pageBgVideo", "pageBgImg", CHAR_CONFIG.mainVideoBg || CHAR_CONFIG.pageBg, CHAR_CONFIG.pageBg);
 
-    if (CHAR_CONFIG.blockBg) {
+    if (CHAR_CONFIG.blockBg && !isVideoPath(CHAR_CONFIG.blockBg)) {
       document.querySelectorAll(".block-bg-layer").forEach((el) => {
         el.style.backgroundImage = `url("${CHAR_CONFIG.blockBg}")`;
         el.classList.add("has-img");
@@ -297,12 +373,13 @@
         if (portrait) {
           openLightbox(portrait, "Bùi Trầm Chu · Dương lâu số 42 đường Hà Phi (1932)");
         } else {
-          showToast("Thêm ảnh chân dung tại heroPortrait trong js/config.js để phóng to.");
+          showToast("Chưa gắn liên kết chân dung tại heroPortrait trong js/config.js.");
         }
       });
     }
   }
 
+  /* -------------------- KẾT XUẤT CÁC MỤC HỒ SƠ -------------------- */
   function renderCast(filter = "all") {
     const grid = $("castGrid");
     if (!grid) return;
@@ -311,7 +388,7 @@
     grid.innerHTML = list
       .map(
         (c) => `
-      <article class="cast-card frosted-panel">
+      <article class="cast-card deco-frame" data-cast-name="${c.name}">
         <div class="cast-top">
           <div class="cast-avatar-box" data-zoom="${c.img || ""}" data-cap="${c.name} — ${c.role}">
             ${
@@ -343,7 +420,7 @@
     grid.innerHTML = list
       .map(
         (w) => `
-      <article class="wardrobe-card frosted-panel">
+      <article class="wardrobe-card deco-frame">
         <div class="wardrobe-img-box" data-zoom="${w.img || ""}" data-cap="${w.ownerName} · ${w.title}">
           ${
             w.img
@@ -354,7 +431,7 @@
         <span class="voice-tag">${w.ownerName}</span>
         <h4>${w.title}</h4>
         <p>${w.desc}</p>
-        <div class="cast-tags"><span class="mini-tag">Mùi hương: ${w.scent}</span></div>
+        <div class="cast-tags"><span class="mini-tag">Hương khí: ${w.scent}</span></div>
       </article>`
       )
       .join("");
@@ -366,7 +443,7 @@
     grid.innerHTML = (CHAR_CONFIG.locations || [])
       .map(
         (loc) => `
-      <article class="loc-card frosted-panel">
+      <article class="loc-card deco-frame">
         <div class="loc-img-box" data-zoom="${loc.img || ""}" data-cap="${loc.title} (${loc.zone})">
           ${
             loc.img
@@ -421,14 +498,22 @@
       .join("");
   }
 
-  /* -------------------- SƠ ĐỒ QUAN HỆ SVG -------------------- */
+  /* -------------------- ĐỒ BIỂU LIÊN KẾT SVG -------------------- */
   function initBoardNodeThumbs() {
     const thumbs = CHAR_CONFIG.boardNodes || {};
     document.querySelectorAll(".node-thumb[data-thumb]").forEach((el) => {
       const key = el.dataset.thumb;
-      if (thumbs[key]) {
-        el.innerHTML = `<img src="${thumbs[key]}" alt="${key}" />`;
-      }
+      const src = thumbs[key];
+      const fallbackChar = el.textContent.trim();
+      if (!src) return;
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = key;
+      img.onerror = () => {
+        el.textContent = fallbackChar;
+      };
+      el.textContent = "";
+      el.appendChild(img);
     });
   }
 
@@ -463,11 +548,8 @@
       const x2 = r2.left - cRect.left + r2.width / 2;
       const y2 = r2.top - cRect.top + r2.height / 2;
 
-      const mx = (x1 + x2) / 2;
-      const my = (y1 + y2) / 2;
-      const curveOffset = i % 2 === 0 ? -18 : 18;
-      const cx = mx;
-      const cy = my + curveOffset;
+      const cx = (x1 + x2) / 2;
+      const cy = (y1 + y2) / 2 + (i % 2 === 0 ? -16 : 16);
 
       const isRelevant = !focusId || edge.from === focusId || edge.to === focusId;
       if (focusId && isRelevant) {
@@ -499,7 +581,7 @@
     });
   }
 
-  /* -------------------- HỒ SƠ TURN 0 & SAO CHÉP -------------------- */
+  /* -------------------- HỒ SƠ DANH TỊCH (TURN 0) -------------------- */
   function buildDossierText() {
     const val = (id, def = "[Tự động]") => {
       const el = $(id);
@@ -560,24 +642,27 @@
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      showToast("Đã sao chép Hồ Sơ Định Danh chuẩn Turn 0!");
+      showToast("Đã sao chép Hồ sơ Danh tịch chuẩn.");
     } catch (e) {
       if ($("rawBox") && $("rawOutput")) {
         $("rawOutput").textContent = txt;
         $("rawBox").hidden = false;
       }
-      showToast("Trình duyệt chặn tự sao chép — đã mở khung văn bản để bạn tự copy.");
+      showToast("Trình duyệt hạn chế tự sao chép — bản văn đã được mở bên dưới.");
     }
   }
 
-  /* -------------------- GẮN TOÀN BỘ SỰ KIỆN -------------------- */
+  /* -------------------- GẮN SỰ KIỆN -------------------- */
   function bindEvents() {
     applyTheme(document.documentElement.getAttribute("data-theme") || "light");
     if ($("btnTheme")) $("btnTheme").addEventListener("click", toggleTheme);
     if ($("gateThemeBtn")) $("gateThemeBtn").addEventListener("click", toggleTheme);
+    if ($("btnVideoToggle")) $("btnVideoToggle").addEventListener("click", toggleBgVideo);
+    if ($("gateVideoBtn")) $("gateVideoBtn").addEventListener("click", toggleBgVideo);
 
     const closeGate = (playMusic) => {
       if ($("gateOverlay")) $("gateOverlay").classList.add("is-hidden");
+      syncVideoPlayback();
       if (playMusic) loadAndPlayBgm(currentTrackIndex, true);
     };
     if ($("btnEnterMusic")) $("btnEnterMusic").addEventListener("click", () => closeGate(true));
@@ -585,6 +670,7 @@
     if ($("btnReopenGate")) {
       $("btnReopenGate").addEventListener("click", () => {
         if ($("gateOverlay")) $("gateOverlay").classList.remove("is-hidden");
+        syncVideoPlayback();
       });
     }
 
@@ -671,7 +757,7 @@
       if (src) {
         openLightbox(src, box.dataset.cap || "");
       } else {
-        showToast("Mục này chưa gắn đường dẫn ảnh trong js/config.js.");
+        showToast("Mục này chưa gắn đường dẫn ảnh tại js/config.js.");
       }
     });
 
@@ -783,7 +869,7 @@
       $("btnResetForm").addEventListener("click", () => {
         if ($("dossierForm")) $("dossierForm").reset();
         if ($("rawBox")) $("rawBox").hidden = true;
-        showToast("Đã khôi phục mẫu Hồ Sơ Định Danh.");
+        showToast("Đã đặt lại biểu mẫu Danh tịch.");
       });
     }
 
