@@ -10,8 +10,6 @@ const CHAR_CONFIG = {
   /* Video nền động (tự động phát tắt tiếng, lặp vô tận trên PC / Android / iOS) */
   gateVideoBg: "assets/bg.mp4",   // Video nền riêng cho Cổng vào (Gate Intro)
   mainVideoBg: "assets/bg.mp4",   // Video nền riêng cho Trang chính
-  gateBgPoster: "assets/1.png",   // Ảnh nền dự phòng cho Gate khi video chưa sẵn sàng
-  pageBg: "assets/1.png",         // Ảnh nền dự phòng cho Trang chính (cũng hỗ trợ .mp4/.webm)
 
   /* Chân dung trung tâm & lớp họa tiết mờ trong khung */
   heroPortrait: "assets/1.png",
