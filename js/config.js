@@ -20,7 +20,7 @@ const CHAR_CONFIG = {
     {
       title: "金桂酿秋",
       artist: "金金金金金",
-      url: "assets/bgm-Thu-Dong.mp3"
+      url: "assets/audio1.mp3"
     }
   ],
 
