@@ -5,7 +5,7 @@
 const CHAR_CONFIG = {
   mainSiteUrl: "https://vennelwyn-del.github.io/Baoungdoinhau/",               // Liên kết Trang Tổng Hợp (nếu có)
   playUrl: "#",                   // Liên kết Google AI Studio / Phiên chơi
-  avatarSourceUrl: "assets/1.png",
+  avatarSourceUrl: "https://tensor.art/images/939620877987778043?post_id=939620866176641590&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
 
   /* Video nền động (tự động phát tắt tiếng, lặp vô tận trên PC / Android / iOS) */
   gateVideoBg: "assets/bg.mp4",   // Video nền riêng cho Cổng vào (Gate Intro)
