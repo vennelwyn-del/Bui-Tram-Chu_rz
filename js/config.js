@@ -4,7 +4,7 @@
 
 const CHAR_CONFIG = {
   mainSiteUrl: "https://vennelwyn-del.github.io/Baoungdoinhau/",               // Liên kết Trang Tổng Hợp (nếu có)
-  playUrl: "#",                   // Liên kết Google AI Studio / Phiên chơi
+  playUrl: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2215CoReBeGoy_qH_wC7GCQQ-4GkM_sUKtO%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",                   // Liên kết Google AI Studio / Phiên chơi
   avatarSourceUrl: "https://tensor.art/images/939620877987778043?post_id=939620866176641590&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
 
   /* Video nền động (tự động phát tắt tiếng, lặp vô tận trên PC / Android / iOS) */
