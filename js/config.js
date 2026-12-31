@@ -292,43 +292,29 @@ const CHAR_CONFIG = {
       id: "v-bui-1",
       tag: "BÙI TRẦM CHU · 01",
       title: "Chắn trước danh thiếp Nam Kinh",
-      line: "“Mạnh Đặc phái viên vừa gửi danh thiếp ngoài cổng số 42. Tôi bảo ông Phùng cáo bệnh rồi.”",
-      url: ""
+      line: "“Chiều nay Mạnh Đặc phái viên gửi danh thiếp tới số 42, tôi bảo ông Phùng cáo bệnh thay em rồi. Nếu thật sự muốn hỏi, cứ coi người bệnh là tôi. Phiền em hôm nay ở yên trong nhà.”",
+      url: "assets/v1.mp3"
     },
     {
       id: "v-bui-2",
       tag: "BÙI TRẦM CHU · 02",
       title: "Ranh giới sau khi rạn lớp vỏ",
-      line: "“Bảy giờ sáng mai tàu chạy. Giấy tôi để trên bàn, cổng không khóa. Ngoài bến gió lớn, nhớ mang khăn choàng.”",
-      url: ""
+      line: "“Tàu khách Pháp rời cảng bảy giờ sáng mai, giấy thông hành để trên bàn rồi, cổng cũng không khóa. Ngoài bến gió lớn, nhớ mang theo chiếc khăn choàng... cái em hay bỏ quên trên ghế nhà kính ấy.”",
+      url: "assets/v2.mp3"
     },
     {
-      id: "v-trinh-1",
-      tag: "TRỊNH THANH HOÀI · 01",
-      title: "Phòng khám số 18 đèn tắt muộn",
-      line: "“Lúc nào thấy trong số 42 khó thở, cứ sang gõ cửa. Không cần phải đau ở đâu mới được sang.”",
-      url: ""
+      id: "v-bui-3",
+      tag: "BÙI TRẦM CHU · 03",
+      title: "Bánh hạt dẻ",
+      line: "“Bánh hạt dẻ trên bàn sắp nguội rồi, em còn định đội mưa đi gặp người bên Nam Kinh sao? Mạnh Hạc Niên không dễ nói chuyện như tôi đâu. Em nghĩ kỹ chưa, trong tay em có thứ y cần không?”",
+      url: "assets/v4.mp3"
     },
     {
-      id: "v-manh-1",
-      tag: "MẠNH HẠC NIÊN · 01",
-      title: "Lời mời tối Chủ Nhật",
-      line: "“Tối Chủ Nhật ở Câu lạc bộ Pháp kiều, tôi để trống một chỗ bên cạnh. Tiểu thư nể mặt chứ?”",
-      url: ""
-    },
-    {
-      id: "v-lau-1",
-      tag: "LÂU DÃ · 01",
-      title: "Đồng bạc khắc chữ Dã",
-      line: "“Tôi không quen bắn người không run tay trước họng súng.”",
-      url: ""
-    },
-    {
-      id: "v-phan-1",
-      tag: "PHAN VÃN ĐƯỜNG · 01",
-      title: "Lời chào xã giao Pháp kiều",
-      line: "“Đêm tiệc Câu lạc bộ Pháp kiều tối Chủ Nhật toàn người quen bên Lãnh sự quán, Vãn Đường sẵn lòng đi cùng.”",
-      url: ""
+      id: "v-bui-4",
+      tag: "BÙI TRẦM CHU · 04",
+      title: "Ghen kín",
+      line: "“Bác sĩ Trịnh ra vào ngôi nhà này hai năm, tôi mới thấy lần đầu có người gọi anh ta thân mật đến thế. Thuốc để lại cho tôi. Tối tôi mang lên cho em, không cần nhọc lòng nhớ đến người khác nữa.”",
+      url: "assets/v3.mp3"
     }
   ],
 
